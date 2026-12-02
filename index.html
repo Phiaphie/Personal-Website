@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sophia Castro — software development student at Bow Valley College in Calgary. Portfolio, resume and web development cheat sheets.">
+  <title>Sophia Castro | Software Development Student</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="index.html"><span class="logo-mark">SC</span> Sophia Castro</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="html-cheatsheet.html">HTML</a></li>
+        <li><a href="css-cheatsheet.html">CSS</a></li>
+        <li><a href="js-cheatsheet.html">JavaScript</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span class="bar"></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Hello, I'm Sophia 👋</span>
+          <h1>From the lab bench to <span class="highlight">writing code</span>.</h1>
+          <p class="lead">I'm a Software Development student at Bow Valley College in Calgary. I build things with <span class="typed" id="typed">HTML</span></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="resume.html">View my resume →</a>
+            <a class="btn btn-outline" href="mailto:sophiavcastro15@gmail.com">Get in touch</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="images/avatar.svg" alt="Sophia Castro monogram logo" width="320" height="320">
+          <span class="sticker sticker-1">📍 Calgary, AB</span>
+          <span class="sticker sticker-2">🎓 Bow Valley College</span>
+        </figure>
+      </div>
+
+      <div class="container stats" aria-label="Quick facts">
+        <div class="stat"><strong data-count="5">0</strong><span>years in customer service</span></div>
+        <div class="stat"><strong data-count="5">0</strong><span>courses this term</span></div>
+        <div class="stat"><strong data-count="3">0</strong><span>languages: HTML, CSS, JS</span></div>
+        <div class="stat"><strong data-count="2">0</strong><span>countries called home</span></div>
+      </div>
+    </section>
+
+    <!-- Site pages -->
+    <section class="section section-alt" aria-labelledby="explore-title">
+      <div class="container">
+        <span class="eyebrow">Explore</span>
+        <h2 id="explore-title">What's on this site</h2>
+        <p class="lead">My resume, plus the cheat sheets I keep as I learn web development this term.</p>
+
+        <div class="grid page-cards">
+          <a class="card page-card reveal" href="resume.html">
+            <span class="icon">CV</span>
+            <h3>Resume</h3>
+            <p>My education, work experience, skills and certifications.</p>
+            <span class="arrow">Open →</span>
+          </a>
+          <a class="card page-card reveal" href="html-cheatsheet.html">
+            <span class="icon">&lt;/&gt;</span>
+            <h3>HTML Cheat Sheet</h3>
+            <p>Page structure, semantic elements, tables, forms and media.</p>
+            <span class="arrow">Open →</span>
+          </a>
+          <a class="card page-card reveal" href="css-cheatsheet.html">
+            <span class="icon">{ }</span>
+            <h3>CSS Cheat Sheet</h3>
+            <p>Selectors, the box model, Flexbox, Grid and responsive design.</p>
+            <span class="arrow">Open →</span>
+          </a>
+          <a class="card page-card reveal" href="js-cheatsheet.html">
+            <span class="icon">JS</span>
+            <h3>JavaScript Cheat Sheet</h3>
+            <p>Variables, functions, arrays, the DOM and events, with examples you can run.</p>
+            <span class="arrow">Open →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="eyebrow">About me</span>
+          <h2 id="about-title">A career change, one line of code at a time</h2>
+          <p>I grew up in Pampanga, Philippines, and studied Medical Technology and Medical Laboratory Science before working as a laboratory technician. Lab work taught me to be precise, follow procedures and check my results, and those habits carry over well to programming.</p>
+          <p>Now I live in Calgary and study Software Development at Bow Valley College. I'm learning web development, C++, SQL databases and teamwork skills. I also work as a dental administrator.</p>
+          <ul class="tag-list" aria-label="Things I'm learning">
+            <li class="badge">HTML5</li>
+            <li class="badge">CSS3</li>
+            <li class="badge">JavaScript</li>
+            <li class="badge">C++</li>
+            <li class="badge">SQL Server</li>
+            <li class="badge">Git &amp; GitHub</li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>My journey so far</h3>
+          <ol class="journey">
+            <li><strong>Medical Technology</strong><br>Angeles University Foundation, 2018–2019</li>
+            <li><strong>Medical Laboratory Science</strong><br>Our Lady of Fatima University, 2019–2023</li>
+            <li><strong>Laboratory Technician</strong><br>Commuserv Diagnostic Services, 2023</li>
+            <li><strong>Moved to Calgary</strong><br>New city, new goals</li>
+            <li><strong>Software Development</strong><br>Bow Valley College, 2026–present</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
+      <ul class="footer-links">
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="https://github.com/Phiaphie" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="#main">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
