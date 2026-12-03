@@ -8,7 +8,7 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -35,9 +35,16 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero">
+      <div class="stickers" aria-hidden="true">
+        <span class="cloud" style="top: 8%; left: 3%;"></span>
+        <span class="cloud" style="bottom: 10%; right: 4%; animation-delay: -2s;"></span>
+        <span class="star" style="top: 12%; right: 12%; font-size: 2.6rem;">★</span>
+        <span class="heart" style="bottom: 14%; left: 6%; font-size: 2.2rem; animation-delay: -1s;">♥</span>
+        <span class="sparkle" style="top: 55%; left: 48%; font-size: 1.8rem; animation-delay: -3s;">✦</span>
+      </div>
       <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Hello, I'm Sophia 👋</span>
+        <div class="hero-text">
+          <span class="eyebrow">Hello, I'm Sophia!</span>
           <h1>From the lab bench to <span class="highlight">writing code</span>.</h1>
           <p class="lead">I'm a Software Development student at Bow Valley College in Calgary. I build things with <span class="typed" id="typed">HTML</span></p>
           <div class="hero-actions">
@@ -51,21 +58,16 @@
           <span class="sticker sticker-2">🎓 Bow Valley College</span>
         </figure>
       </div>
-
-      <div class="container stats" aria-label="Quick facts">
-        <div class="stat"><strong data-count="5">0</strong><span>years in customer service</span></div>
-        <div class="stat"><strong data-count="5">0</strong><span>courses this term</span></div>
-        <div class="stat"><strong data-count="3">0</strong><span>languages: HTML, CSS, JS</span></div>
-        <div class="stat"><strong data-count="2">0</strong><span>countries called home</span></div>
-      </div>
     </section>
 
     <!-- Site pages -->
     <section class="section section-alt" aria-labelledby="explore-title">
       <div class="container">
-        <span class="eyebrow">Explore</span>
-        <h2 id="explore-title">What's on this site</h2>
-        <p class="lead">My resume, plus the cheat sheets I keep as I learn web development this term.</p>
+        <div class="on-sky reveal" style="margin-bottom: 2rem;">
+          <span class="eyebrow">Explore</span>
+          <h2 id="explore-title">What's on this site</h2>
+          <p class="lead" style="margin: 0;">My resume, plus the cheat sheets I keep as I learn web development this term.</p>
+        </div>
 
         <div class="grid page-cards">
           <a class="card page-card reveal" href="resume.html">
@@ -99,8 +101,8 @@
     <!-- About -->
     <section class="section" aria-labelledby="about-title">
       <div class="container about-grid">
-        <div class="reveal">
-          <span class="eyebrow">About me</span>
+        <div class="card card-yellow card-grid reveal">
+          <span class="eyebrow">A little about me!</span>
           <h2 id="about-title">A career change, one line of code at a time</h2>
           <p>I grew up in Pampanga, Philippines, and studied Medical Technology and Medical Laboratory Science before working as a laboratory technician. Lab work taught me to be precise, follow procedures and check my results, and those habits carry over well to programming.</p>
           <p>Now I live in Calgary and study Software Development at Bow Valley College. I'm learning web development, C++, SQL databases and teamwork skills. I also work as a dental administrator.</p>
@@ -113,8 +115,8 @@
             <li class="badge">Git &amp; GitHub</li>
           </ul>
         </div>
-        <div class="card reveal">
-          <h3>My journey so far</h3>
+        <div class="card card-blue card-grid reveal">
+          <h3>My journey so far ✦</h3>
           <ol class="journey">
             <li><strong>Medical Technology</strong><br>Angeles University Foundation, 2018–2019</li>
             <li><strong>Medical Laboratory Science</strong><br>Our Lady of Fatima University, 2019–2023</li>

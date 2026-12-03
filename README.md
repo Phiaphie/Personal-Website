@@ -2,7 +2,7 @@
 
 My personal portfolio website, built for the TECH1101 (Web and Internet Fundamentals) final project at Bow Valley College.
 
-**Live site:** https://phiaphie.github.io/Personal-Website/
+**Live site:** https://phiaphie.github.io/sophia-portfolio/
 
 ## Pages
 
@@ -27,7 +27,7 @@ My personal portfolio website, built for the TECH1101 (Web and Internet Fundamen
 ## Folder structure
 
 ```
-Personal-Website/
+sophia-portfolio/
 ├── index.html
 ├── resume.html
 ├── html-cheatsheet.html
@@ -53,4 +53,4 @@ Open `index.html` in a browser, or use the VS Code **Live Server** extension.
 
 - [MDN Web Docs](https://developer.mozilla.org/)
 - [W3Schools](https://www.w3schools.com/)
-- Fonts from [Google Fonts](https://fonts.google.com/) (Fraunces, Inter, JetBrains Mono)
+- Fonts from [Google Fonts](https://fonts.google.com/) (Fredoka, Quicksand, JetBrains Mono)
