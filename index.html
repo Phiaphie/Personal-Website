@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -49,7 +50,7 @@
           <p class="lead">I'm a Software Development student at Bow Valley College in Calgary. I build things with <span class="typed" id="typed">HTML</span></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="resume.html">View my resume →</a>
-            <a class="btn btn-outline" href="mailto:sophiavcastro15@gmail.com">Get in touch</a>
+            <a class="btn btn-outline" href="#contact">Get in touch</a>
           </div>
         </div>
         <figure class="hero-photo">
@@ -128,6 +129,53 @@
       </div>
     </section>
 
+    <!-- Contact -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="card contact-card reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 id="contact-title">Let's connect</h2>
+          <p class="lead">I'm open to co-op placements, internships and junior roles. Send me a message.</p>
+          <ul class="contact-list" style="flex-direction: column;">
+            <li>✉ <a href="mailto:sophiavcastro15@gmail.com">sophiavcastro15@gmail.com</a></li>
+            <li>⌂ <a href="https://github.com/Phiaphie" target="_blank" rel="noopener">github.com/Phiaphie</a></li>
+            <li>📍 Calgary, Alberta, Canada</li>
+          </ul>
+        </div>
+
+        <form class="card reveal" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="reason">Reason for reaching out</label>
+            <select id="reason" name="reason" required>
+              <option value="">Choose one…</option>
+              <option value="job">Job or co-op opportunity</option>
+              <option value="project">Project collaboration</option>
+              <option value="hello">Just saying hi</option>
+            </select>
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="message">Message <span class="char-count" id="char-count">0 / 500</span></label>
+            <textarea id="message" name="message" maxlength="500" required></textarea>
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
