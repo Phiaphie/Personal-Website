@@ -217,7 +217,7 @@ kbd {
   box-shadow: var(--shadow-sm);
 }
 
-.eyebrow::before { content: "♥ "; color: var(--accent); }
+.eyebrow::before { content: "\2665\FE0E  "; color: var(--accent); }   /* \FE0E = show as text, not emoji */
 
 .lead {
   font-size: 1.12rem;
@@ -520,7 +520,7 @@ kbd {
 }
 
 .hero h1 .highlight::after {
-  content: " ♥";
+  content: " \2665\FE0E";
   color: var(--accent);
   font-size: .7em;
 }
@@ -848,5 +848,78 @@ kbd {
   }
   .reveal { opacity: 1; translate: 0 0; }
   html { scroll-behavior: auto; }
+}
+
+/* ---------- 12. Responsive breakpoints ---------- */
+
+/* Laptop / small desktop */
+@media (max-width: 1024px) {
+  .page-cards { grid-template-columns: repeat(2, 1fr); }
+  .resume-layout { grid-template-columns: 260px 1fr; }
+}
+
+/* Tablet */
+@media (max-width: 860px) {
+  .menu-toggle { display: grid; }
+
+  .nav-links {
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .35rem;
+    padding: .75rem 1.25rem 1.25rem;
+    background: var(--cream);
+    border-bottom: var(--stroke) solid var(--line);
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s, transform .25s, visibility .25s;
+  }
+
+  .nav-links.open {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-links a { padding: .7rem 1rem; border-radius: var(--radius-sm); }
+
+  .hero-grid,
+  .about-grid,
+  .contact-grid { grid-template-columns: 1fr; }
+
+  .hero-photo { order: -1; width: 240px; }
+
+  .resume-header { grid-template-columns: auto 1fr; }
+  .resume-header .btn { grid-column: 1 / -1; justify-self: start; }
+
+  .resume-layout { grid-template-columns: 1fr; }
+  .resume-sidebar { position: static; grid-template-columns: 1fr 1fr; }
+
+  .project-grid { grid-template-columns: 1fr; }
+
+  .stickers .cloud { display: none; }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .section { padding: 2.75rem 0; }
+  .hero { padding: 2.5rem 0 2.5rem; }
+  .hero-text,
+  .sheet-intro { padding: 1.5rem 1.25rem; }
+  .page-cards { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .resume-header { grid-template-columns: 1fr; padding: 1.5rem 1.25rem; }
+  .resume-header img { width: 96px; height: 96px; }
+  .resume-sidebar { grid-template-columns: 1fr; }
+  .sheet-grid { grid-template-columns: 1fr; }
+  .ref-list { columns: 1; }
+  .sticker-1 { left: -12%; }
+  .sticker-2 { right: -10%; }
+  .copy-btn { opacity: 1; }
+  .stickers { display: none; }
 }
 
