@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resume of Sophia Castro, Software Development student at Bow Valley College, Calgary.">
+  <title>Resume | Sophia Castro</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/resume.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="index.html"><span class="logo-mark">SC</span> Sophia Castro</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="html-cheatsheet.html">HTML</a></li>
+        <li><a href="css-cheatsheet.html">CSS</a></li>
+        <li><a href="js-cheatsheet.html">JavaScript</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span class="bar"></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Header -->
+    <section class="resume-header" aria-label="Resume summary">
+      <img src="images/avatar.svg" alt="Sophia Castro monogram logo" width="130" height="130">
+      <div>
+        <span class="eyebrow">Resume</span>
+        <h1>Sophia Castro</h1>
+        <p class="lead" style="margin:0">Software Development Student · Former Laboratory Technician</p>
+        <ul class="contact-list">
+          <li>📍 Calgary, AB</li>
+          <li>✉ <a href="mailto:sophiavcastro15@gmail.com">sophiavcastro15@gmail.com</a></li>
+          <li>⌂ <a href="https://github.com/Phiaphie" target="_blank" rel="noopener">github.com/Phiaphie</a></li>
+        </ul>
+      </div>
+      <button class="btn btn-outline no-print" type="button" id="print-btn">⎙ Print / Save as PDF</button>
+    </section>
+
+    <div class="resume-layout">
+      <!-- Sidebar -->
+      <aside class="resume-sidebar">
+        <section class="card" aria-labelledby="skills-title">
+          <h2 id="skills-title">Technical skills</h2>
+          <div class="skill" data-level="75">
+            <div class="skill-label"><span>HTML5</span><span>75%</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill" data-level="65">
+            <div class="skill-label"><span>CSS3</span><span>65%</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill" data-level="50">
+            <div class="skill-label"><span>JavaScript</span><span>50%</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill" data-level="50">
+            <div class="skill-label"><span>C++</span><span>50%</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill" data-level="45">
+            <div class="skill-label"><span>SQL (SQL Server)</span><span>45%</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+          <div class="skill" data-level="55">
+            <div class="skill-label"><span>Git &amp; GitHub</span><span>55%</span></div>
+            <div class="skill-track"><div class="skill-fill"></div></div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="soft-title">
+          <h2 id="soft-title">Strengths</h2>
+          <ul class="tag-list">
+            <li class="badge">Customer service</li>
+            <li class="badge">Attention to detail</li>
+            <li class="badge">Teamwork</li>
+            <li class="badge">Patient communication</li>
+            <li class="badge">Following procedures</li>
+            <li class="badge">Working under pressure</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="tools-title">
+          <h2 id="tools-title">Tools</h2>
+          <ul class="tag-list">
+            <li class="badge badge-accent">VS Code</li>
+            <li class="badge badge-accent">Visual Studio</li>
+            <li class="badge badge-accent">SSMS</li>
+            <li class="badge badge-accent">GitHub Pages</li>
+            <li class="badge badge-accent">Microsoft Office</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Main column -->
+      <div class="resume-main">
+        <section class="card" aria-labelledby="profile-title">
+          <h2 id="profile-title">Profile</h2>
+          <p>I'm a Software Development student at Bow Valley College with a background in medical laboratory science and five-plus years of customer-facing work. I'm detail-oriented, dependable and used to following strict procedures. I'm building skills in web development (HTML, CSS, JavaScript), C++ and relational databases, and I'm looking for a co-op or entry-level role where I can keep learning.</p>
+        </section>
+
+        <section class="card" aria-labelledby="exp-title">
+          <h2 id="exp-title">Experience</h2>
+          <div class="filter-bar" role="group" aria-label="Filter experience">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="healthcare">Healthcare</button>
+            <button class="filter-btn" type="button" data-filter="service">Customer service</button>
+            <button class="filter-btn" type="button" data-filter="food">Food service</button>
+          </div>
+
+          <ol class="timeline">
+            <li class="timeline-item" data-category="healthcare">
+              <header>
+                <h3>Dental Administrator</h3>
+                <time datetime="2026-10">Oct 2026 – Present</time>
+              </header>
+              <p class="org">Chinook Village Dental · Calgary, AB</p>
+              <ul>
+                <li>Greet patients, book appointments and keep the front desk running smoothly.</li>
+                <li>Keep patient records organized and accurate.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item" data-category="food service">
+              <header>
+                <h3>Team Member</h3>
+                <time>2026</time>
+              </header>
+              <p class="org">Tim Hortons · Calgary, AB</p>
+              <ul>
+                <li>Served customers quickly and accurately during busy shifts.</li>
+                <li>Worked with the team to keep the restaurant clean and stocked.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item" data-category="healthcare">
+              <header>
+                <h3>Laboratory Technician</h3>
+                <time datetime="2023-01">Jan 2023 – Oct 2023</time>
+              </header>
+              <p class="org">Commuserv Diagnostic Services · Pampanga, Philippines</p>
+              <ul>
+                <li>Prepared and processed patient specimens following lab safety procedures.</li>
+                <li>Recorded test results carefully and double-checked them for accuracy.</li>
+              </ul>
+              <details class="more">
+                <summary>More details</summary>
+                <ul>
+                  <li>Maintained and cleaned lab equipment.</li>
+                  <li>Explained sample collection steps to patients in a calm, clear way.</li>
+                </ul>
+              </details>
+            </li>
+
+            <li class="timeline-item" data-category="healthcare">
+              <header>
+                <h3>Intern</h3>
+                <time>2022 – 2023</time>
+              </header>
+              <p class="org">James L. Gordon Memorial Hospital · Subic, Philippines</p>
+              <ul>
+                <li>Completed an on-site clinical laboratory internship in a hospital setting.</li>
+                <li>Rotated through lab sections under the supervision of licensed staff.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item" data-category="food">
+              <header>
+                <h3>Line Cook</h3>
+                <time datetime="2021-01">Jan 2021 – May 2022</time>
+              </header>
+              <p class="org">Eggbún · Angeles City, Philippines</p>
+              <ul>
+                <li>Prepared orders to recipe standards in a fast-paced kitchen.</li>
+                <li>Followed food safety and cleanliness procedures.</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item" data-category="service">
+              <header>
+                <h3>Customer Service Representative</h3>
+                <time datetime="2017-10">Oct 2017 – Jan 2023</time>
+              </header>
+              <p class="org">Nbsez Freshala Food Supply · Pampanga, Philippines</p>
+              <ul>
+                <li>Answered customer questions and handled orders and concerns.</li>
+                <li>Built good relationships with returning customers over five years.</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section class="card" aria-labelledby="edu-title">
+          <h2 id="edu-title">Education</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Schools and programs</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Program</th>
+                  <th scope="col">School</th>
+                  <th scope="col">Years</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Software Development Diploma</td>
+                  <td>Bow Valley College, Calgary</td>
+                  <td>2026 – Present</td>
+                </tr>
+                <tr>
+                  <td>Medical Laboratory Science (coursework)</td>
+                  <td>Our Lady of Fatima University, Philippines</td>
+                  <td>2019 – 2023</td>
+                </tr>
+                <tr>
+                  <td>Medical Technology (coursework)</td>
+                  <td>Angeles University Foundation, Philippines</td>
+                  <td>2018 – 2019</td>
+                </tr>
+                <tr>
+                  <td>Junior &amp; Senior High School</td>
+                  <td>Holy Angel University, Philippines</td>
+                  <td>Grades 7 – 12</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="courses-title">
+          <h2 id="courses-title">Current courses (Fall 2026)</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Code</th>
+                  <th scope="col">Course</th>
+                  <th scope="col">What I'm learning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>TECH1101</td><td>Web and Internet Fundamentals</td><td>HTML, CSS, JavaScript, GitHub Pages</td></tr>
+                <tr><td>SODV1101</td><td>Programming Fundamentals</td><td>C++ in Visual Studio</td></tr>
+                <tr><td>DATA1201</td><td>Introduction to Relational Databases</td><td>SQL Server queries and database design</td></tr>
+                <tr><td>MATH1901</td><td>Math for the Computer Industry</td><td>Number systems, logic and more</td></tr>
+                <tr><td>MGMT1103</td><td>Essential Skills for Teams Collaboration</td><td>Teamwork and communication</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="cert-title">
+          <h2 id="cert-title">Certifications</h2>
+          <ul>
+            <li><strong>AI Bootcamp</strong>, TalentED × Skills for Change, Calgary (completed Oct 2026, certificate Nov 2026)</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="work-title">
+          <h2 id="work-title">Work showcase</h2>
+          <div class="grid project-grid">
+            <article class="card project-card">
+              <span class="badge">HTML · CSS · JS</span>
+              <h3>This personal website</h3>
+              <p>A responsive website with a dark mode, searchable cheat sheets and form validation, hosted on GitHub Pages.</p>
+              <a href="https://github.com/Phiaphie" target="_blank" rel="noopener">View code on GitHub →</a>
+            </article>
+            <article class="card project-card">
+              <span class="badge">Reference</span>
+              <h3>Web development cheat sheets</h3>
+              <p>My own notes on HTML, CSS and JavaScript, with code snippets I can copy and examples I can run.</p>
+              <a href="html-cheatsheet.html">Open the cheat sheets →</a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
+      <ul class="footer-links">
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a href="https://github.com/Phiaphie" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="#main">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
