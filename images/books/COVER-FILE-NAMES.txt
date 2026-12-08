@@ -1,0 +1,68 @@
+Cover pictures for the bookshelf page
+Save each picture in this folder with EXACTLY this file name (all lowercase, .jpg).
+If a picture is missing, the page shows the drawn poster instead.
+Remember to credit where the pictures came from in the References section.
+
+
+LAUREN ASHER
+  The Fine Print                   the-fine-print.jpg
+  Terms and Conditions             terms-and-conditions.jpg
+  Final Offer                      final-offer.jpg
+
+HOLLY BLACK
+  The Cruel Prince                 the-cruel-prince.jpg
+  The Wicked King                  the-wicked-king.jpg
+  The Queen of Nothing             the-queen-of-nothing.jpg
+
+PAULO COELHO
+  The Alchemist                    the-alchemist.jpg
+
+HANNAH GRACE
+  Icebreaker                       icebreaker.jpg
+
+ALI HAZELWOOD
+  Bride                            bride.jpg
+  Deep End                         deep-end.jpg
+
+ANA HUANG
+  Twisted Love                     twisted-love.jpg
+  Twisted Games                    twisted-games.jpg
+  Twisted Hate                     twisted-hate.jpg
+  Twisted Lies                     twisted-lies.jpg
+  King of Wrath                    king-of-wrath.jpg
+  King of Pride                    king-of-pride.jpg
+  King of Greed                    king-of-greed.jpg
+  King of Sloth                    king-of-sloth.jpg
+  King of Envy                     king-of-envy.jpg
+
+JONAXX
+  Jonaxx                           jonaxx.jpg
+
+ELLE KENNEDY
+  The Deal                         the-deal.jpg
+
+SARAH J. MAAS
+  Throne of Glass                  throne-of-glass.jpg
+  A Court of Thorns and Roses      a-court-of-thorns-and-roses.jpg
+
+MADELINE MILLER
+  Circe                            circe.jpg
+  Galatea                          galatea.jpg
+
+MIA SHERIDAN
+  Archer's Voice                   archers-voice.jpg
+
+LIZ TOMFORDE
+  Mile High                        mile-high.jpg
+  The Right Move                   the-right-move.jpg
+  Caught Up                        caught-up.jpg
+  Play Along                       play-along.jpg
+  Rewind It Back                   rewind-it-back.jpg
+
+SATOSHI YAGISAWA
+  Days at the Morisaki Bookshop    days-at-the-morisaki-bookshop.jpg
+
+REBECCA YARROS
+  Fourth Wing                      fourth-wing.jpg
+  Iron Flame                       iron-flame.jpg
+  Onyx Storm                       onyx-storm.jpg

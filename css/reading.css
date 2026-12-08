@@ -1,0 +1,345 @@
+/* ==========================================================
+   reading.css — styles for the Reading (hobby) page only
+   Uses the colour variables from style.css
+   ----------------------------------------------------------
+   1. Section header + arrows
+   2. Horizontal poster scroll
+   3. Poster cards (front + back, flip effect)
+   4. Hint under the shelf
+   5. Jonaxx corner
+   6. Table + authors cards
+   7. Responsive
+   ========================================================== */
+
+/* Extra poster colours for this page */
+:root {
+  --lilac: #e4d4fb;
+  --mint: #cff1e3;
+  --peach: #ffd9c2;
+}
+
+[data-theme="dark"] {
+  --lilac: #4e3f72;
+  --mint: #2f5a52;
+  --peach: #6e4a3b;
+}
+
+/* ---------- 1. Section header + arrows ---------- */
+.shelf-section { padding-bottom: 2.5rem; }
+
+.shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pill-title {
+  display: inline-block;
+  margin: 0;
+  background: var(--cream);
+  border: var(--stroke) solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  padding: .3rem 1.25rem;
+}
+
+.shelf-arrows { display: flex; gap: .6rem; }
+
+.arrow-btn {
+  width: 48px;
+  height: 48px;
+  font-size: 1.8rem;
+  line-height: 1;
+  background: var(--pink);
+}
+
+.arrow-btn:disabled {
+  opacity: .4;
+  cursor: default;
+  transform: none;
+}
+
+/* ---------- 2. Horizontal poster scroll ---------- */
+.shelf {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem .5rem 1.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;     /* cards click into place */
+  scroll-behavior: smooth;
+  scrollbar-width: none;             /* hide the scrollbar (Firefox) */
+}
+
+.shelf::-webkit-scrollbar { display: none; }   /* hide the scrollbar (Chrome, Safari, Edge) */
+
+.shelf:focus-visible { outline-offset: -3px; }
+
+.poster-slot {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  perspective: 1200px;               /* gives the flip a 3D look */
+}
+
+/* ---------- 3. Poster cards ---------- */
+.poster {
+  position: relative;
+  display: block;
+  width: 260px;
+  aspect-ratio: 2 / 3;               /* the shape of a book or poster */
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.poster-slot:nth-child(odd) .poster  { rotate: -1.5deg; }
+.poster-slot:nth-child(even) .poster { rotate: 1.5deg; }
+
+.poster:hover { translate: 0 -8px; }
+
+.poster.flipped { transform: rotateY(180deg); }
+
+.poster-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.2rem 1rem;
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--line);
+  background-image: var(--grid);
+  backface-visibility: hidden;       /* hide the side facing away */
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.poster-back {
+  transform: rotateY(180deg);
+  background-color: var(--cream);
+}
+
+/* Book spine on the left edge of each poster front */
+.poster-front { padding-left: 2.2rem; }
+
+.poster-front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  border-right: 2px solid var(--line);
+  /* two light bands near the top and bottom, like the binding on a real book */
+  background:
+    linear-gradient(to bottom,
+      transparent 16px, rgba(255, 255, 255, .75) 16px 21px, transparent 21px,
+      transparent calc(100% - 21px), rgba(255, 255, 255, .75) calc(100% - 21px) calc(100% - 16px), transparent calc(100% - 16px)),
+    rgba(46, 42, 82, .18);
+}
+
+/* a soft crease next to the spine, where a real cover bends */
+.poster-front::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;
+  width: 4px;
+  background: linear-gradient(to right, rgba(46, 42, 82, .14), transparent);
+}
+
+/* When a real cover picture is added, it fills the front of the poster */
+.poster-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;               /* fill the card without stretching */
+}
+
+.poster-front::before,
+.poster-front::after { z-index: 1; }   /* keep the spine on top of the picture */
+
+.has-cover .poster-front > :not(.poster-cover) { visibility: hidden; }
+
+/* Poster colours */
+.poster-pink   .poster-front { background-color: var(--pink); }
+.poster-yellow .poster-front { background-color: var(--yellow); }
+.poster-blue   .poster-front { background-color: var(--blue); }
+.poster-lilac  .poster-front { background-color: var(--lilac); }
+.poster-mint   .poster-front { background-color: var(--mint); }
+.poster-peach  .poster-front { background-color: var(--peach); }
+
+/* Washi-tape label at the top of each poster */
+.poster-tag {
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  background: var(--cream);
+  border: 2px solid var(--line);
+  padding: .1rem .6rem;
+  transform: rotate(-3deg);
+}
+
+/* Big outlined title, like a poster headline */
+.poster-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: .95;
+  color: #fff;
+  -webkit-text-stroke: 2.5px var(--line);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--line);
+  overflow-wrap: anywhere;
+}
+
+.poster-title-sm { font-size: 1.9rem; }   /* for long titles */
+
+.poster-art {
+  width: 100%;
+  margin-top: auto;
+  margin-bottom: .75rem;
+}
+
+.poster-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-top: .6rem;
+  border-top: 2px dashed var(--line);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+/* Back of the poster */
+.back-title {
+  margin: .9rem 0 .5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.back-text { font-size: .95rem; }
+
+.back-facts {
+  display: grid;
+  gap: .35rem;
+  margin-top: auto;
+  font-size: .88rem;
+}
+
+.back-facts b {
+  display: inline-block;
+  min-width: 5.5em;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.flip-hint {
+  margin-top: .75rem;
+  font-size: .8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- 4. Hint under the shelf ---------- */
+.shelf-hint {
+  margin: .75rem 0 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ---------- 5. Jonaxx corner ---------- */
+.jonaxx { margin-bottom: 3rem; }
+
+.jonaxx-intro { margin-bottom: 1.75rem; }
+
+.jonaxx-grid {
+  columns: 3 280px;            /* a masonry-style layout: cards flow down columns */
+  column-gap: 1.5rem;
+}
+
+.jonaxx-card {
+  break-inside: avoid;         /* keep each card in one piece */
+  margin-bottom: 1.5rem;
+  background-image: var(--grid);
+}
+
+.jonaxx-card:nth-child(4n + 1) { background-color: var(--pink); }
+.jonaxx-card:nth-child(4n + 2) { background-color: var(--blue); }
+.jonaxx-card:nth-child(4n + 3) { background-color: var(--yellow); }
+.jonaxx-card:nth-child(4n + 4) { background-color: var(--lilac); }
+
+.jonaxx-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.jonaxx-card h3 small {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: .85rem;
+}
+
+.jonaxx-card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.jonaxx-card li { margin-bottom: .2rem; }
+
+/* ---------- 6. Table + authors cards ---------- */
+.shelf-info {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.shelf-info > * { min-width: 0; }
+
+.facts {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.facts li { margin-bottom: .6rem; }
+
+/* ---------- 7. Responsive ---------- */
+@media (max-width: 860px) {
+  .shelf-info { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .poster { width: 220px; }
+  .poster-title { font-size: 2.2rem; }
+  .shelf-head { flex-wrap: wrap; }
+}

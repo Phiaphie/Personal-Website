@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sophia Castro's reading page: a poster-style bookshelf of the books she loves.">
+  <title>My Bookshelf | Sophia Castro</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/reading.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/reading.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="index.html"><span class="logo-mark">SC</span> Sophia Castro</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="html-cheatsheet.html">HTML</a></li>
+        <li><a href="css-cheatsheet.html">CSS</a></li>
+        <li><a href="js-cheatsheet.html">JavaScript</a></li>
+        <li><a class="active" href="reading.html">Reading</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span class="bar"></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Intro -->
+    <section class="sheet-hero">
+      <div class="stickers" aria-hidden="true">
+        <span class="cloud" style="top: 14%; right: 6%;"></span>
+        <span class="star" style="bottom: 14%; right: 12%; font-size: 2.4rem;">★</span>
+        <span class="heart" style="top: 10%; left: 2%; font-size: 2rem; animation-delay: -2s;">&#x2665;&#xFE0E;</span>
+      </div>
+      <div class="container">
+        <div class="sheet-intro">
+          <span class="eyebrow">My hobby</span>
+          <h1>My Bookshelf</h1>
+          <p class="lead">Reading is my favourite way to unwind. My shelf is a mix of fantasy, romantasy, romance, Greek myths retold, feel-good reads and every Jonaxx book. Swipe through the posters and tap one to flip it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poster scroll -->
+    <section class="container shelf-section" aria-labelledby="shelf-title">
+      <div class="shelf-head">
+        <h2 id="shelf-title" class="pill-title">On my shelf</h2>
+        <div class="shelf-arrows">
+          <button class="icon-btn arrow-btn" id="shelf-prev" type="button" aria-label="Previous book">‹</button>
+          <button class="icon-btn arrow-btn" id="shelf-next" type="button" aria-label="Next book">›</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter books by genre">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="romantasy" aria-pressed="false">Romantasy</button>
+        <button class="filter-btn" type="button" data-filter="fantasy" aria-pressed="false">Fantasy</button>
+        <button class="filter-btn" type="button" data-filter="romance" aria-pressed="false">Romance</button>
+        <button class="filter-btn" type="button" data-filter="mythology" aria-pressed="false">Greek mythology</button>
+        <button class="filter-btn" type="button" data-filter="feelgood" aria-pressed="false">Feel-good</button>
+        <button class="filter-btn" type="button" data-filter="jonaxx" aria-pressed="false">Jonaxx</button>
+      </div>
+
+      <ul class="shelf" id="shelf" tabindex="0" aria-label="Books, scroll sideways">
+        <!-- The Fine Print -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/the-fine-print.jpg" class="poster poster-yellow" type="button" aria-pressed="false" aria-label="The Fine Print, Dreamland Billionaires book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Dreamland · 01</span>
+              <span class="poster-title">The Fine<br>Print</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M30 70V40a30 30 0 0 1 60 0v30" fill="none" stroke="#2e2a52" stroke-width="4"/><circle cx="60" cy="40" r="22" fill="#fff" stroke="#2e2a52" stroke-width="4"/><path d="M60 18v44M38 40h44M44 24l32 32M76 24L44 56" stroke="#2e2a52" stroke-width="2.5"/><circle cx="60" cy="40" r="5" fill="#ff5fa2" stroke="#2e2a52" stroke-width="2.5"/><path d="M20 70h80" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Lauren Asher</span><span>2021</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">The Fine Print</span>
+              <span class="back-text">A grumpy billionaire heir is sent to fix his family's theme park and falls for the cheerful employee who isn't impressed by him.</span>
+              <span class="back-facts">
+                <span><b>Published</b> July 2021</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Terms and Conditions -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/terms-and-conditions.jpg" class="poster poster-lilac" type="button" aria-pressed="false" aria-label="Terms and Conditions, Dreamland Billionaires book 2. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Dreamland · 02</span>
+              <span class="poster-title poster-title-sm">Terms and Conditions</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <rect x="34" y="10" width="44" height="60" rx="4" fill="#fff" stroke="#2e2a52" stroke-width="3.5"/>
+                <path d="M42 24h28M42 32h28M42 40h20M42 58c6-6 10 4 16-2" stroke="#2e2a52" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <circle cx="86" cy="54" r="12" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5"/>
+                <circle cx="86" cy="54" r="5" fill="none" stroke="#2e2a52" stroke-width="2.5"/>
+              </svg>
+              <span class="poster-foot"><span>Lauren Asher</span><span>2022</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Terms and Conditions</span>
+              <span class="back-text">To become CEO, a billionaire needs a wife, so he asks his assistant to marry him on paper. A marriage of convenience with rules.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2022</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Final Offer -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/final-offer.jpg" class="poster poster-blue" type="button" aria-pressed="false" aria-label="Final Offer, Dreamland Billionaires book 3. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Dreamland · 03</span>
+              <span class="poster-title">Final<br>Offer</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M26 56l34-26 34 26" fill="none" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><rect x="36" y="48" width="48" height="24" fill="#fff" stroke="#2e2a52" stroke-width="4"/><path d="M54 72V58h12v14" fill="#ffc4de" stroke="#2e2a52" stroke-width="3"/><path d="M8 74h104" stroke="#5b7fe0" stroke-width="5" stroke-linecap="round"/><circle cx="96" cy="20" r="9" fill="#fff2b0" stroke="#2e2a52" stroke-width="3"/>
+              </svg>
+              <span class="poster-foot"><span>Lauren Asher</span><span>2023</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Final Offer</span>
+              <span class="back-text">The youngest Kane brother gets a second chance with the woman he left behind, back in the small lake town where they first met.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2023</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- The Cruel Prince -->
+        <li class="poster-slot" data-genre="fantasy">
+          <button data-cover="images/books/the-cruel-prince.jpg" class="poster poster-lilac" type="button" aria-pressed="false" aria-label="The Cruel Prince, Folk of the Air book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Folk of the Air · 01</span>
+              <span class="poster-title poster-title-sm">The<br>Cruel Prince</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M34 60l-6-30 18 14 14-24 14 24 18-14-6 30z" fill="#fff2b0" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><path d="M78 70c-10-4-14-12-10-20" fill="none" stroke="#2e2a52" stroke-width="3" stroke-linecap="round"/><path d="M68 50c-6-2-10 2-8 8 6 0 10-2 8-8z" fill="#cff1e3" stroke="#2e2a52" stroke-width="2.5"/><circle cx="60" cy="48" r="5" fill="#ff5fa2" stroke="#2e2a52" stroke-width="2.5"/>
+              </svg>
+              <span class="poster-foot"><span>Holly Black</span><span>2018</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">The Cruel Prince</span>
+              <span class="back-text">Jude, a human girl raised in the High Court of Faerie, wants to belong there, even if it means going up against the cruelest prince.</span>
+              <span class="back-facts">
+                <span><b>Published</b> January 2018</span>
+                <span><b>Genre</b> Young adult fantasy</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- The Wicked King -->
+        <li class="poster-slot" data-genre="fantasy">
+          <button data-cover="images/books/the-wicked-king.jpg" class="poster poster-mint" type="button" aria-pressed="false" aria-label="The Wicked King, Folk of the Air book 2. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Folk of the Air · 02</span>
+              <span class="poster-title">The<br>Wicked King</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M34 60l-6-30 18 14 14-24 14 24 18-14-6 30z" fill="#fff2b0" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><path d="M50 66l20-20M50 46l20 20" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="40" r="5" fill="#ff5fa2" stroke="#2e2a52" stroke-width="2.5"/>
+              </svg>
+              <span class="poster-foot"><span>Holly Black</span><span>2019</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">The Wicked King</span>
+              <span class="back-text">Jude now holds power over the new king, but keeping control in Faerie is dangerous and she can't trust anyone.</span>
+              <span class="back-facts">
+                <span><b>Published</b> January 2019</span>
+                <span><b>Genre</b> Young adult fantasy</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- The Queen of Nothing -->
+        <li class="poster-slot" data-genre="fantasy">
+          <button data-cover="images/books/the-queen-of-nothing.jpg" class="poster poster-pink" type="button" aria-pressed="false" aria-label="The Queen of Nothing, Folk of the Air book 3. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Folk of the Air · 03</span>
+              <span class="poster-title poster-title-sm">The Queen of Nothing</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M34 60l-6-30 18 14 14-24 14 24 18-14-6 30z" fill="#fff2b0" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><path d="M86 16l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" stroke="#2e2a52" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 70h72" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Holly Black</span><span>2019</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">The Queen of Nothing</span>
+              <span class="back-text">Banished to the human world, Jude has to find her way back to Faerie as war comes to the High Court.</span>
+              <span class="back-facts">
+                <span><b>Published</b> November 2019</span>
+                <span><b>Genre</b> Young adult fantasy</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- The Alchemist -->
+        <li class="poster-slot" data-genre="feelgood">
+          <button data-cover="images/books/the-alchemist.jpg" class="poster poster-yellow" type="button" aria-pressed="false" aria-label="The Alchemist, a novel. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Novel</span>
+              <span class="poster-title">The<br>Alchemist</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <circle cx="84" cy="24" r="12" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5"/>
+                <path d="M14 70l26-40 26 40z" fill="#fff" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M52 70l20-28 20 28z" fill="#ffc4de" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M6 72h108" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Paulo Coelho</span><span>1988</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">The Alchemist</span>
+              <span class="back-text">A young shepherd from Spain travels to the Egyptian desert after a dream about treasure, and learns to follow his own path.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 1988 (Portuguese), 1993 (English)</span>
+                <span><b>Genre</b> Fable</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Icebreaker -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/icebreaker.jpg" class="poster poster-blue" type="button" aria-pressed="false" aria-label="Icebreaker, Maple Hills book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Maple Hills · 01</span>
+              <span class="poster-title">Ice-<br>breaker</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M26 30h20v22h18c6 0 10 4 10 10v2H26z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M24 72h54" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/>
+                <path d="M86 22v40M70 42h32M75 31l22 22M97 31L75 53" stroke="#5b7fe0" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="86" cy="42" r="4" fill="#ff5fa2" stroke="#2e2a52" stroke-width="2"/>
+              </svg>
+              <span class="poster-foot"><span>Hannah Grace</span><span>2022</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Icebreaker</span>
+              <span class="back-text">A competitive figure skater is forced to share her rink with the college hockey team and its captain.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2022</span>
+                <span><b>Genre</b> College sports romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Bride -->
+        <li class="poster-slot" data-genre="romantasy">
+          <button data-cover="images/books/bride.jpg" class="poster poster-lilac" type="button" aria-pressed="false" aria-label="Bride, a novel. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Novel</span>
+              <span class="poster-title">Bride</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M84 12a26 26 0 1 0 0 52A21 21 0 1 1 84 12z" fill="#fff2b0" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M30 30c6-8 18-8 22 0 2 6-2 12-10 16l-8 4c-6-4-8-12-4-20z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M36 52l-6 18M44 50l2 20" stroke="#2e2a52" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Ali Hazelwood</span><span>2024</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Bride</span>
+              <span class="back-text">A vampire agrees to a marriage of alliance with a werewolf leader, even though their kinds have been enemies for centuries.</span>
+              <span class="back-facts">
+                <span><b>Published</b> February 2024</span>
+                <span><b>Genre</b> Paranormal romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Deep End -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/deep-end.jpg" class="poster poster-blue" type="button" aria-pressed="false" aria-label="Deep End, a novel. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Novel</span>
+              <span class="poster-title">Deep<br>End</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M20 22h34v6H20z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M10 56c10-6 20 6 30 0s20 6 30 0 20 6 30 0 10 0 10 0" fill="none" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/>
+                <path d="M10 68c10-6 20 6 30 0s20 6 30 0 20 6 30 0" fill="none" stroke="#5b7fe0" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="78" cy="36" r="6" fill="#ffc4de" stroke="#2e2a52" stroke-width="3"/>
+                <path d="M74 42l-8 10M82 42l6 8" stroke="#2e2a52" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Ali Hazelwood</span><span>2025</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Deep End</span>
+              <span class="back-text">A college diver and the star of the swim team start a secret arrangement that turns out to be a lot less simple than planned.</span>
+              <span class="back-facts">
+                <span><b>Published</b> February 2025</span>
+                <span><b>Genre</b> College sports romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Twisted Love -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/twisted-love.jpg" class="poster poster-pink" type="button" aria-pressed="false" aria-label="Twisted Love, Twisted book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Twisted · 01</span>
+              <span class="poster-title">Twisted<br>Love</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M60 70C30 50 22 34 30 22c8-10 22-8 30 4 8-12 22-14 30-4 8 12 0 28-30 48z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><path d="M28 44c20-14 44 10 64-6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M28 44c20-14 44 10 64-6" fill="none" stroke="#2e2a52" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2021</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Twisted Love</span>
+              <span class="back-text">Ava falls for her brother's cold, guarded best friend, who is hiding secrets of his own.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2021</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Twisted Games -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/twisted-games.jpg" class="poster poster-lilac" type="button" aria-pressed="false" aria-label="Twisted Games, Twisted book 2. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Twisted · 02</span>
+              <span class="poster-title">Twisted<br>Games</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M60 70C30 50 22 34 30 22c8-10 22-8 30 4 8-12 22-14 30-4 8 12 0 28-30 48z" fill="#ffc4de" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><path d="M44 30l-4-14 10 8 10-12 10 12 10-8-4 14z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2021</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Twisted Games</span>
+              <span class="back-text">A princess and her strict, serious bodyguard try to keep things professional, and fail.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2021</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Twisted Hate -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/twisted-hate.jpg" class="poster poster-blue" type="button" aria-pressed="false" aria-label="Twisted Hate, Twisted book 3. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Twisted · 03</span>
+              <span class="poster-title">Twisted<br>Hate</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M60 70C30 50 22 34 30 22c8-10 22-8 30 4 8-12 22-14 30-4 8 12 0 28-30 48z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><path d="M60 26l-6 14 10 6-8 12 4 10" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2022</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Twisted Hate</span>
+              <span class="back-text">Two people who can't stand each other make a deal to keep things casual. It goes about as well as you'd expect.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2022</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Twisted Lies -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/twisted-lies.jpg" class="poster poster-mint" type="button" aria-pressed="false" aria-label="Twisted Lies, Twisted book 4. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Twisted · 04</span>
+              <span class="poster-title">Twisted<br>Lies</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M60 70C30 50 22 34 30 22c8-10 22-8 30 4 8-12 22-14 30-4 8 12 0 28-30 48z" fill="#ffc4de" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><path d="M38 34c6-6 16-6 22 0 6-6 16-6 22 0-4 8-10 10-14 8l-8-4-8 4c-4 2-10 0-14-8z" fill="#2e2a52"/><circle cx="50" cy="35" r="2.5" fill="#fff"/><circle cx="70" cy="35" r="2.5" fill="#fff"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2022</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Twisted Lies</span>
+              <span class="back-text">Stella agrees to fake-date a powerful, secretive man, and real feelings get in the way.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2022</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- King of Wrath -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/king-of-wrath.jpg" class="poster poster-pink" type="button" aria-pressed="false" aria-label="King of Wrath, Kings of Sin book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Kings of Sin · 01</span>
+              <span class="poster-title">King of<br>Wrath</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M38 40l-4-22 14 10 12-18 12 18 14-10-4 22z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/><path d="M56 46l-10 14h10l-6 14 18-18H58l6-10z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2022</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">King of Wrath</span>
+              <span class="back-text">A cold, controlling CEO and an heiress are pushed into an arranged engagement neither of them asked for.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2022</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- King of Pride -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/king-of-pride.jpg" class="poster poster-blue" type="button" aria-pressed="false" aria-label="King of Pride, Kings of Sin book 2. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Kings of Sin · 02</span>
+              <span class="poster-title">King of<br>Pride</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M38 40l-4-22 14 10 12-18 12 18 14-10-4 22z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/><path d="M44 48h32l-4 22H48z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/><path d="M76 54c8 0 8 10 0 10" fill="none" stroke="#2e2a52" stroke-width="3"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2023</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">King of Pride</span>
+              <span class="back-text">A perfectly proper British billionaire falls for the chaotic, free-spirited woman who works at his private club.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2023</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- King of Greed -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/king-of-greed.jpg" class="poster poster-yellow" type="button" aria-pressed="false" aria-label="King of Greed, Kings of Sin book 3. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Kings of Sin · 03</span>
+              <span class="poster-title">King of<br>Greed</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M38 40l-4-22 14 10 12-18 12 18 14-10-4 22z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <ellipse cx="60" cy="66" rx="22" ry="6" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5"/>
+                <ellipse cx="60" cy="58" rx="22" ry="6" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5"/>
+                <ellipse cx="60" cy="50" rx="22" ry="6" fill="#fff" stroke="#2e2a52" stroke-width="3.5"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2023</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">King of Greed</span>
+              <span class="back-text">A Wall Street billionaire whose marriage is falling apart has to fight to win his wife back after he almost loses her.</span>
+              <span class="back-facts">
+                <span><b>Published</b> October 2023</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- King of Sloth -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/king-of-sloth.jpg" class="poster poster-mint" type="button" aria-pressed="false" aria-label="King of Sloth, Kings of Sin book 4. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Kings of Sin · 04</span>
+              <span class="poster-title">King of<br>Sloth</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M38 40l-4-22 14 10 12-18 12 18 14-10-4 22z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/><path d="M36 64h48" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/><path d="M42 64c0-10 8-14 18-14s18 4 18 14" fill="#e4d4fb" stroke="#2e2a52" stroke-width="3.5"/><path d="M66 46h6l-6 6h6" fill="none" stroke="#2e2a52" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2024</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">King of Sloth</span>
+              <span class="back-text">He loves riling her up, but when a tragedy forces them closer, the heir and the strict publicist have to see each other differently.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2024</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- King of Envy -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/king-of-envy.jpg" class="poster poster-lilac" type="button" aria-pressed="false" aria-label="King of Envy, Kings of Sin book 5. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Kings of Sin · 05</span>
+              <span class="poster-title">King of<br>Envy</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M38 40l-4-22 14 10 12-18 12 18 14-10-4 22z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 58c8-10 32-10 40 0-8 10-32 10-40 0z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/><circle cx="60" cy="58" r="5" fill="#2e2a52"/>
+              </svg>
+              <span class="poster-foot"><span>Ana Huang</span><span>2025</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">King of Envy</span>
+              <span class="back-text">Book five of the Kings of Sin, where another billionaire has to face his sin, envy, before he can earn his love story.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2025</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Jonaxx -->
+        <li class="poster-slot" data-genre="jonaxx">
+          <button data-cover="images/books/jonaxx.jpg" class="poster poster-yellow" type="button" aria-pressed="false" aria-label="All of Jonaxx's books. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Collection</span>
+              <span class="poster-title">All of<br>Jonaxx</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <rect x="22" y="20" width="16" height="50" rx="3" fill="#ffc4de" stroke="#2e2a52" stroke-width="3.5"/>
+                <rect x="40" y="14" width="16" height="56" rx="3" fill="#cfe3fb" stroke="#2e2a52" stroke-width="3.5"/>
+                <rect x="58" y="24" width="16" height="46" rx="3" fill="#fff" stroke="#2e2a52" stroke-width="3.5"/>
+                <rect x="78" y="18" width="16" height="52" rx="3" transform="rotate(8 86 44)" fill="#e4d4fb" stroke="#2e2a52" stroke-width="3.5"/>
+                <path d="M14 70h92" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Jonaxx</span><span>2012–now</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Jonaxx</span>
+              <span class="back-text">The Filipino "Wattpad Queen". I've read all of her books! Scroll down to my Jonaxx corner to see the full list.</span>
+              <span class="back-facts">
+                <span><b>Stories</b> 70+</span>
+                <span><b>Genre</b> Filipino romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- The Deal -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/the-deal.jpg" class="poster poster-pink" type="button" aria-pressed="false" aria-label="The Deal, Off-Campus book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Off-Campus · 01</span>
+              <span class="poster-title">The<br>Deal</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M30 18l20 40h-8l4 8h14L40 18z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M90 18L70 58h8l-4 8H60l20-48z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <ellipse cx="60" cy="72" rx="12" ry="4" fill="#2e2a52"/>
+                <path d="M60 22c3-6 13-3 9 5l-9 8-9-8c-4-8 6-11 9-5z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Elle Kennedy</span><span>2015</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">The Deal</span>
+              <span class="back-text">A college hockey star needs a tutor, and she agrees to help him in exchange for a fake date to get her crush's attention.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2015</span>
+                <span><b>Genre</b> College sports romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Throne of Glass -->
+        <li class="poster-slot" data-genre="fantasy">
+          <button data-cover="images/books/throne-of-glass.jpg" class="poster poster-mint" type="button" aria-pressed="false" aria-label="Throne of Glass, book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Throne of Glass · 01</span>
+              <span class="poster-title">Throne<br>of Glass</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M30 62l-6-34 20 16 16-28 16 28 20-16-6 34z" fill="#fff2b0" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M30 62h60v10H30z" fill="#fff2b0" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="60" cy="46" r="5" fill="#ff5fa2" stroke="#2e2a52" stroke-width="3"/>
+                <path d="M100 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" stroke="#2e2a52" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Sarah J. Maas</span><span>2012</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Throne of Glass</span>
+              <span class="back-text">A young assassin is taken out of prison to compete in a deadly contest to become the king's champion.</span>
+              <span class="back-facts">
+                <span><b>Published</b> August 2012</span>
+                <span><b>Genre</b> Fantasy</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- A Court of Thorns and Roses -->
+        <li class="poster-slot" data-genre="romantasy">
+          <button data-cover="images/books/a-court-of-thorns-and-roses.jpg" class="poster poster-peach" type="button" aria-pressed="false" aria-label="A Court of Thorns and Roses, book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">ACOTAR · 01</span>
+              <span class="poster-title poster-title-sm">A Court of Thorns &amp; Roses</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M60 46c-12 0-18-8-16-18 6 2 10 0 12-6 4 6 8 6 12 0 4 6 8 6 10 2 4 12-4 22-18 22z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M60 46v28" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/>
+                <path d="M60 60c-8-6-16-4-20 2 8 4 14 2 20-2zM60 54l7-4M60 66l-7-3" fill="#cff1e3" stroke="#2e2a52" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Sarah J. Maas</span><span>2015</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">A Court of Thorns and Roses</span>
+              <span class="back-text">A huntress kills a wolf in the woods and is taken away to a magical land of faeries as payment for what she did.</span>
+              <span class="back-facts">
+                <span><b>Published</b> May 2015</span>
+                <span><b>Genre</b> Romantasy</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Circe -->
+        <li class="poster-slot" data-genre="mythology">
+          <button data-cover="images/books/circe.jpg" class="poster poster-lilac" type="button" aria-pressed="false" aria-label="Circe, a novel. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Novel</span>
+              <span class="poster-title">Circe</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M72 10a32 32 0 1 0 0 60A26 26 0 1 1 72 10z" fill="#fff2b0" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M92 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff" stroke="#2e2a52" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M88 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Madeline Miller</span><span>2018</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Circe</span>
+              <span class="back-text">The witch from Homer's Odyssey finally tells her own story, as she grows from an overlooked daughter of the gods into someone powerful.</span>
+              <span class="back-facts">
+                <span><b>Published</b> April 2018</span>
+                <span><b>Genre</b> Greek myth retelling</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Galatea -->
+        <li class="poster-slot" data-genre="mythology">
+          <button data-cover="images/books/galatea.jpg" class="poster poster-blue" type="button" aria-pressed="false" aria-label="Galatea, a short story. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Short story</span>
+              <span class="poster-title">Galatea</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M34 14h52v8H34z M38 22h44v6H38z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M44 28h8v40h-8z M56 28h8v40h-8z M68 28h8v40h-8z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M32 68h56v8H32z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M98 30c3-6 13-3 9 5l-9 8-9-8c-4-8 6-11 9-5z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Madeline Miller</span><span>2013</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Galatea</span>
+              <span class="back-text">A short retelling of the statue who was brought to life, told from her side of the story for once.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2013 (e-book), 2022 (hardcover)</span>
+                <span><b>Genre</b> Greek myth retelling</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Archer's Voice -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/archers-voice.jpg" class="poster poster-mint" type="button" aria-pressed="false" aria-label="Archer's Voice, a novel. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Novel</span>
+              <span class="poster-title">Archer's<br>Voice</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M30 70l18-34 12 18 10-14 20 30z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M20 72c16-6 30 4 44-2s28-2 36 2" fill="none" stroke="#5b7fe0" stroke-width="4" stroke-linecap="round"/>
+                <path d="M84 16c3-6 13-3 9 5l-9 8-9-8c-4-8 6-11 9-5z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M32 22h10M28 30h14" stroke="#2e2a52" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Mia Sheridan</span><span>2014</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Archer's Voice</span>
+              <span class="back-text">Bree moves to a small lake town in Maine to start over and meets Archer, a quiet man who doesn't speak and lives apart from everyone.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2014</span>
+                <span><b>Genre</b> Contemporary romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Mile High -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/mile-high.jpg" class="poster poster-blue" type="button" aria-pressed="false" aria-label="Mile High, Windy City book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Windy City · 01</span>
+              <span class="poster-title">Mile<br>High</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M14 50l40-10 30-22c6-4 12 0 8 6L70 46l-8 24-8 2 2-22-24 6-8 8-6-2z" fill="#fff" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Liz Tomforde</span><span>2022</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Mile High</span>
+              <span class="back-text">A flight attendant and the cocky hockey star on the team plane she works on clash from day one.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2022</span>
+                <span><b>Genre</b> Sports romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- The Right Move -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/the-right-move.jpg" class="poster poster-pink" type="button" aria-pressed="false" aria-label="The Right Move, Windy City book 2. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Windy City · 02</span>
+              <span class="poster-title poster-title-sm">The<br>Right Move</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <circle cx="60" cy="42" r="26" fill="#ffd9c2" stroke="#2e2a52" stroke-width="4"/><path d="M34 42h52M60 16v52M42 24c10 10 10 26 0 36M78 24c-10 10-10 26 0 36" fill="none" stroke="#2e2a52" stroke-width="3"/>
+              </svg>
+              <span class="poster-foot"><span>Liz Tomforde</span><span>2023</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">The Right Move</span>
+              <span class="back-text">She moves in with her best friend's brother, a serious basketball captain, and things get complicated.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2023</span>
+                <span><b>Genre</b> Sports romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Caught Up -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/caught-up.jpg" class="poster poster-yellow" type="button" aria-pressed="false" aria-label="Caught Up, Windy City book 3. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Windy City · 03</span>
+              <span class="poster-title">Caught<br>Up</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <circle cx="60" cy="42" r="26" fill="#fff" stroke="#2e2a52" stroke-width="4"/><path d="M42 22c6 10 6 30 0 40M78 22c-6 10-6 30 0 40" fill="none" stroke="#ff5fa2" stroke-width="3" stroke-dasharray="4 4"/>
+              </svg>
+              <span class="poster-foot"><span>Liz Tomforde</span><span>2023</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Caught Up</span>
+              <span class="back-text">A baseball player and single dad hires a free-spirited nanny for the summer.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2023</span>
+                <span><b>Genre</b> Sports romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Play Along -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/play-along.jpg" class="poster poster-lilac" type="button" aria-pressed="false" aria-label="Play Along, Windy City book 4. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Windy City · 04</span>
+              <span class="poster-title">Play<br>Along</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <circle cx="48" cy="44" r="16" fill="none" stroke="#2e2a52" stroke-width="5"/><circle cx="48" cy="44" r="16" fill="none" stroke="#fff2b0" stroke-width="2"/><circle cx="72" cy="44" r="16" fill="none" stroke="#2e2a52" stroke-width="5"/><circle cx="72" cy="44" r="16" fill="none" stroke="#fff2b0" stroke-width="2"/><path d="M60 22l3 6 6 2-6 2-3 6-3-6-6-2 6-2z" fill="#fff" stroke="#2e2a52" stroke-width="2"/>
+              </svg>
+              <span class="poster-foot"><span>Liz Tomforde</span><span>2024</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Play Along</span>
+              <span class="back-text">One wild night in Las Vegas ends in a surprise marriage between a baseball player and someone who works for his team.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2024</span>
+                <span><b>Genre</b> Sports romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Rewind It Back -->
+        <li class="poster-slot" data-genre="romance">
+          <button data-cover="images/books/rewind-it-back.jpg" class="poster poster-mint" type="button" aria-pressed="false" aria-label="Rewind It Back, Windy City book 5. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Windy City · 05</span>
+              <span class="poster-title poster-title-sm">Rewind<br>It Back</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <rect x="26" y="24" width="68" height="40" rx="6" fill="#fff" stroke="#2e2a52" stroke-width="4"/><circle cx="46" cy="44" r="8" fill="#ffc4de" stroke="#2e2a52" stroke-width="3"/><circle cx="74" cy="44" r="8" fill="#ffc4de" stroke="#2e2a52" stroke-width="3"/><path d="M38 58h44" stroke="#2e2a52" stroke-width="3"/>
+              </svg>
+              <span class="poster-foot"><span>Liz Tomforde</span><span>2025</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Rewind It Back</span>
+              <span class="back-text">Two people with history end up living right next door to each other, and get a second chance.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2025</span>
+                <span><b>Genre</b> Sports romance</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Days at the Morisaki Bookshop -->
+        <li class="poster-slot" data-genre="feelgood">
+          <button data-cover="images/books/days-at-the-morisaki-bookshop.jpg" class="poster poster-pink" type="button" aria-pressed="false" aria-label="Days at the Morisaki Bookshop, a novel. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Novel</span>
+              <span class="poster-title poster-title-sm">Days at the Morisaki Bookshop</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M24 66V30l36-16 36 16v36z" fill="#fff" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/><path d="M34 66V40h20v26M66 40h20v14H66z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3" stroke-linejoin="round"/><path d="M14 66h92" stroke="#2e2a52" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+              <span class="poster-foot"><span>Satoshi Yagisawa</span><span>2010</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Days at the Morisaki Bookshop</span>
+              <span class="back-text">After a painful breakup, Takako moves into the room above her uncle's second-hand bookshop in Tokyo and slowly falls in love with reading.</span>
+              <span class="back-facts">
+                <span><b>Published</b> 2010 (Japanese), 2023 (English)</span>
+                <span><b>Genre</b> Cozy fiction</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Fourth Wing -->
+        <li class="poster-slot" data-genre="romantasy">
+          <button data-cover="images/books/fourth-wing.jpg" class="poster poster-pink" type="button" aria-pressed="false" aria-label="Fourth Wing, The Empyrean book 1. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Empyrean · 01</span>
+              <span class="poster-title">Fourth<br>Wing</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M60 62C40 40 22 34 6 36c10 6 16 12 18 20-8-2-14 0-18 4 14 0 26 4 36 10M60 62c20-22 38-28 54-26-10 6-16 12-18 20 8-2 14 0 18 4-14 0-26 4-36 10" fill="#fff" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="60" cy="62" r="6" fill="#ff5fa2" stroke="#2e2a52" stroke-width="3"/>
+              </svg>
+              <span class="poster-foot"><span>Rebecca Yarros</span><span>2023</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Fourth Wing</span>
+              <span class="back-text">Violet Sorrengail is pushed into a war college for dragon riders, where only the strongest survive. It's the start of the series.</span>
+              <span class="back-facts">
+                <span><b>Published</b> April 2023</span>
+                <span><b>Genre</b> Romantasy</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Iron Flame -->
+        <li class="poster-slot" data-genre="romantasy">
+          <button data-cover="images/books/iron-flame.jpg" class="poster poster-yellow" type="button" aria-pressed="false" aria-label="Iron Flame, The Empyrean book 2. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Empyrean · 02</span>
+              <span class="poster-title">Iron<br>Flame</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M60 8c4 14 22 22 22 42a22 22 0 0 1-44 0c0-10 6-16 10-22 2 8 6 12 10 12-4-10-2-22 2-32z" fill="#ff5fa2" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M60 40c3 6 10 10 10 18a10 10 0 0 1-20 0c0-6 6-10 10-18z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Rebecca Yarros</span><span>2023</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Iron Flame</span>
+              <span class="back-text">Violet's second year begins, and the secrets she learned in book one make everything more dangerous.</span>
+              <span class="back-facts">
+                <span><b>Published</b> November 2023</span>
+                <span><b>Genre</b> Romantasy</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+
+        <!-- Onyx Storm -->
+        <li class="poster-slot" data-genre="romantasy">
+          <button data-cover="images/books/onyx-storm.jpg" class="poster poster-blue" type="button" aria-pressed="false" aria-label="Onyx Storm, The Empyrean book 3. Show details">
+            <span class="poster-face poster-front">
+              <span class="poster-tag">Empyrean · 03</span>
+              <span class="poster-title">Onyx<br>Storm</span>
+              <svg class="poster-art" viewBox="0 0 120 80" aria-hidden="true">
+                <path d="M30 46a14 14 0 0 1 4-27 20 20 0 0 1 38-2 14 14 0 0 1 16 29z" fill="#fff" stroke="#2e2a52" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M62 40l-10 18h10l-6 16 18-22H64l6-12z" fill="#fff2b0" stroke="#2e2a52" stroke-width="3.5" stroke-linejoin="round"/>
+              </svg>
+              <span class="poster-foot"><span>Rebecca Yarros</span><span>2025</span></span>
+            </span>
+            <span class="poster-face poster-back">
+              <span class="poster-tag">About</span>
+              <span class="back-title">Onyx Storm</span>
+              <span class="back-text">The story picks up right after Iron Flame and takes Violet beyond the borders she has always known.</span>
+              <span class="back-facts">
+                <span><b>Published</b> January 2025</span>
+                <span><b>Genre</b> Romantasy</span>
+              </span>
+              <span class="flip-hint">tap to flip back ↺</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+
+      <p class="shelf-hint">← swipe or use the arrows to see more →</p>
+    </section>
+
+    <!-- Jonaxx corner -->
+    <section class="container jonaxx" id="jonaxx" aria-labelledby="jonaxx-title">
+      <div class="on-sky jonaxx-intro">
+        <span class="eyebrow">Proudly Filipino</span>
+        <h2 id="jonaxx-title">My Jonaxx corner</h2>
+        <p class="lead" style="margin: 0;">I've read every Jonaxx book. Here they are, grouped by series.</p>
+      </div>
+      <div class="jonaxx-grid">
+        <article class="card jonaxx-card">
+          <h3>Costa Leona <small>9</small></h3>
+          <ul>
+            <li>Scorching Love</li>
+            <li>Waves of Memories</li>
+            <li>Island of Fire</li>
+            <li>Blown by the Wind</li>
+            <li>What Lies Beneath the Sand</li>
+            <li>Sands of Time</li>
+            <li>Ruling the Wild Waves</li>
+            <li>Sunburned Heart</li>
+            <li>A Kiss to Costa Leona</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Alegria Boys <small>4</small></h3>
+          <ul>
+            <li>Mapapansin Kaya?</li>
+            <li>Baka Sakali</li>
+            <li>End This War</li>
+            <li>Tale From Alegria</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Baka Sakali Trilogy <small>3</small></h3>
+          <ul>
+            <li>Baka Sakali 1</li>
+            <li>Baka Sakali 2</li>
+            <li>Baka Sakali 3</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Azucarera de Altagracia <small>4</small></h3>
+          <ul>
+            <li>Against The Heart</li>
+            <li>Getting To You</li>
+            <li>Hold Me Close</li>
+            <li>Never Get Past Him</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Until Trilogy (Montefalco) <small>3</small></h3>
+          <ul>
+            <li>Until He Was Gone</li>
+            <li>Until He Returned</li>
+            <li>Until Forever</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Elizalde Brothers <small>2</small></h3>
+          <ul>
+            <li>Heartless</li>
+            <li>Worthless</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Good Lips <small>3</small></h3>
+          <ul>
+            <li>Every Beast Needs A Beauty</li>
+            <li>One Night One Lie</li>
+            <li>Give In To You</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Art of Seduction <small>2</small></h3>
+          <ul>
+            <li>Training To Love</li>
+            <li>Why Do You Hate Me?</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Jimenez Cousins <small>1</small></h3>
+          <ul>
+            <li>Chase and Hearts</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Whipped, Ripped, Tripped <small>3</small></h3>
+          <ul>
+            <li>Whipped: Entice</li>
+            <li>Ripped: Freya</li>
+            <li>Tripped: Lilienne</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>Made of… series <small>4</small></h3>
+          <ul>
+            <li>Made of Ruins</li>
+            <li>Made of Glass</li>
+            <li>Made of Scars</li>
+            <li>Made of Ashes</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>To… series <small>4</small></h3>
+          <ul>
+            <li>To Stay</li>
+            <li>To Fall Again</li>
+            <li>To Be With You</li>
+            <li>To Get Over You</li>
+          </ul>
+        </article>
+        <article class="card jonaxx-card">
+          <h3>More stories <small>33</small></h3>
+          <ul>
+            <li>No Perfect Prince</li>
+            <li>Nightfall Promised</li>
+            <li>Whispers of the Wind</li>
+            <li>Love in the Dark</li>
+            <li>Kissing the Dust</li>
+            <li>Sweet Flames of Vengeance</li>
+            <li>After the Chains</li>
+            <li>The Sun's Heartbeat</li>
+            <li>One Rebellious Night</li>
+            <li>The Beast in Paradise</li>
+            <li>Giving You Wildfire</li>
+            <li>Suntok sa Buwan</li>
+            <li>Invisible Man</li>
+            <li>From Afar</li>
+            <li>From the Start</li>
+            <li>It Was You</li>
+            <li>Til the Very End</li>
+            <li>Nung Na-realize Mo Na</li>
+            <li>The Unloved Goddess</li>
+            <li>Glitch</li>
+            <li>No.1 Girl</li>
+            <li>Boy Next Door</li>
+            <li>Shelter in Your Fingertips</li>
+            <li>A Call to Your Arms</li>
+            <li>Rushing Through My Veins</li>
+            <li>Never Just Skin Deep</li>
+            <li>Downfall Chronicles</li>
+            <li>Just That</li>
+            <li>24 Signs of Summer</li>
+            <li>Remembering Summer</li>
+            <li>Light A Candle</li>
+            <li>In Front of the Mirror</li>
+            <li>At Midnight</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Table + facts -->
+    <section class="container shelf-info" aria-label="Book details">
+      <div class="card card-pink card-grid">
+        <h2>My reading list <small>(by author)</small></h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Author</th>
+                <th scope="col">Published</th>
+                <th scope="col">Genre</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>The Fine Print</td><td>Lauren Asher</td><td>2021</td><td>Romance</td></tr>
+              <tr><td>Terms and Conditions</td><td>Lauren Asher</td><td>2022</td><td>Romance</td></tr>
+              <tr><td>Final Offer</td><td>Lauren Asher</td><td>2023</td><td>Romance</td></tr>
+              <tr><td>The Cruel Prince</td><td>Holly Black</td><td>2018</td><td>Fantasy</td></tr>
+              <tr><td>The Wicked King</td><td>Holly Black</td><td>2019</td><td>Fantasy</td></tr>
+              <tr><td>The Queen of Nothing</td><td>Holly Black</td><td>2019</td><td>Fantasy</td></tr>
+              <tr><td>The Alchemist</td><td>Paulo Coelho</td><td>1988</td><td>Feel-good</td></tr>
+              <tr><td>Icebreaker</td><td>Hannah Grace</td><td>2022</td><td>Romance</td></tr>
+              <tr><td>Bride</td><td>Ali Hazelwood</td><td>2024</td><td>Romantasy</td></tr>
+              <tr><td>Deep End</td><td>Ali Hazelwood</td><td>2025</td><td>Romance</td></tr>
+              <tr><td>Twisted Love</td><td>Ana Huang</td><td>2021</td><td>Romance</td></tr>
+              <tr><td>Twisted Games</td><td>Ana Huang</td><td>2021</td><td>Romance</td></tr>
+              <tr><td>Twisted Hate</td><td>Ana Huang</td><td>2022</td><td>Romance</td></tr>
+              <tr><td>Twisted Lies</td><td>Ana Huang</td><td>2022</td><td>Romance</td></tr>
+              <tr><td>King of Wrath</td><td>Ana Huang</td><td>2022</td><td>Romance</td></tr>
+              <tr><td>King of Pride</td><td>Ana Huang</td><td>2023</td><td>Romance</td></tr>
+              <tr><td>King of Greed</td><td>Ana Huang</td><td>2023</td><td>Romance</td></tr>
+              <tr><td>King of Sloth</td><td>Ana Huang</td><td>2024</td><td>Romance</td></tr>
+              <tr><td>King of Envy</td><td>Ana Huang</td><td>2025</td><td>Romance</td></tr>
+              <tr><td>70+ stories (see below)</td><td>Jonaxx</td><td>2012–now</td><td>Filipino romance</td></tr>
+              <tr><td>The Deal</td><td>Elle Kennedy</td><td>2015</td><td>Romance</td></tr>
+              <tr><td>Throne of Glass</td><td>Sarah J. Maas</td><td>2012</td><td>Fantasy</td></tr>
+              <tr><td>A Court of Thorns and Roses</td><td>Sarah J. Maas</td><td>2015</td><td>Romantasy</td></tr>
+              <tr><td>Circe</td><td>Madeline Miller</td><td>2018</td><td>Greek mythology</td></tr>
+              <tr><td>Galatea</td><td>Madeline Miller</td><td>2013</td><td>Greek mythology</td></tr>
+              <tr><td>Archer's Voice</td><td>Mia Sheridan</td><td>2014</td><td>Romance</td></tr>
+              <tr><td>Mile High</td><td>Liz Tomforde</td><td>2022</td><td>Romance</td></tr>
+              <tr><td>The Right Move</td><td>Liz Tomforde</td><td>2023</td><td>Romance</td></tr>
+              <tr><td>Caught Up</td><td>Liz Tomforde</td><td>2023</td><td>Romance</td></tr>
+              <tr><td>Play Along</td><td>Liz Tomforde</td><td>2024</td><td>Romance</td></tr>
+              <tr><td>Rewind It Back</td><td>Liz Tomforde</td><td>2025</td><td>Romance</td></tr>
+              <tr><td>Days at the Morisaki Bookshop</td><td>Satoshi Yagisawa</td><td>2010</td><td>Feel-good</td></tr>
+              <tr><td>Fourth Wing</td><td>Rebecca Yarros</td><td>2023</td><td>Romantasy</td></tr>
+              <tr><td>Iron Flame</td><td>Rebecca Yarros</td><td>2023</td><td>Romantasy</td></tr>
+              <tr><td>Onyx Storm</td><td>Rebecca Yarros</td><td>2025</td><td>Romantasy</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-yellow card-grid">
+        <h2>Authors on my shelf</h2>
+        <ul class="facts">
+          <li><b>Lauren Asher:</b> writes the <em>Dreamland Billionaires</em> series, standalone romances about three billionaire brothers.</li>
+          <li><b>Holly Black:</b> writes fantasy about faeries. <em>The Folk of the Air</em> trilogy starts with <em>The Cruel Prince</em>.</li>
+          <li><b>Paulo Coelho:</b> Brazilian author. <em>The Alchemist</em> was first written in Portuguese and has been translated into many languages.</li>
+          <li><b>Hannah Grace:</b> British author of the <em>Maple Hills</em> college sports romances. <em>Icebreaker</em> is the first.</li>
+          <li><b>Ali Hazelwood:</b> known for STEM romances. <em>Bride</em> is her first paranormal romance, and <em>Deep End</em> is set in the world of college swimming and diving.</li>
+          <li><b>Ana Huang:</b> writes contemporary romance. The four <em>Twisted</em> books each follow a different couple from the same friend group, and her <em>Kings of Sin</em> series is inspired by the seven deadly sins.</li>
+          <li><b>Jonaxx:</b> Filipino author Jonah Pacala, the most-followed writer on Wattpad.</li>
+          <li><b>Elle Kennedy:</b> writes the <em>Off-Campus</em> series, college hockey romances. <em>The Deal</em> is the first book.</li>
+          <li><b>Sarah J. Maas:</b> writes the <em>Throne of Glass</em> fantasy series and the <em>A Court of Thorns and Roses</em> romantasy series.</li>
+          <li><b>Madeline Miller:</b> retells Greek myths from the point of view of characters who were usually left in the background. Also wrote <em>The Song of Achilles</em>.</li>
+          <li><b>Mia Sheridan:</b> writes emotional romance. <em>Archer's Voice</em> is set in the small town of Pelion, Maine.</li>
+          <li><b>Liz Tomforde:</b> writes the <em>Windy City</em> sports romance series, set around Chicago's sports teams.</li>
+          <li><b>Satoshi Yagisawa:</b> Japanese author. <em>Days at the Morisaki Bookshop</em> takes place in Tokyo's Jimbocho book district.</li>
+          <li><b>Rebecca Yarros:</b> writes <em>The Empyrean</em>, a romantasy series (fantasy + romance) about dragon riders. Five books are planned. Recommended for adults (18+).</li>
+        </ul>
+        </ul>
+      </div>
+    </section>
+
+    <!-- References -->
+    <section class="container sheet-group" aria-labelledby="refs-title">
+      <h2 id="refs-title">References</h2>
+      <ul class="ref-list">
+        <li><a href="https://en.wikipedia.org/wiki/Rebecca_Yarros" target="_blank" rel="noopener">Wikipedia: Rebecca Yarros</a></li>
+        <li><a href="https://www.barnesandnoble.com/b/series/the-empyrean-series/_/N-2z9s" target="_blank" rel="noopener">Barnes &amp; Noble: The Empyrean series</a></li>
+        <li><a href="https://fable.co/blog/fourth-wing-books-in-order" target="_blank" rel="noopener">Fable: The Empyrean series in order</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Throne_of_Glass" target="_blank" rel="noopener">Wikipedia: Throne of Glass</a></li>
+        <li><a href="https://www.fantasticfiction.com/b/holly-black/folk-of-the-air" target="_blank" rel="noopener">Fantastic Fiction: The Folk of the Air by Holly Black</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/A_Court_of_Thorns_and_Roses" target="_blank" rel="noopener">Wikipedia: A Court of Thorns and Roses</a></li>
+        <li><a href="https://www.penguinrandomhouse.com/books/721699/bride-by-ali-hazelwood/9780593550403/" target="_blank" rel="noopener">Penguin Random House: Bride by Ali Hazelwood</a></li>
+        <li><a href="https://www.penguinrandomhouse.com/books/721701/deep-end-by-ali-hazelwood/9780593641057" target="_blank" rel="noopener">Penguin Random House: Deep End by Ali Hazelwood</a></li>
+        <li><a href="https://www.littlebrown.co.uk/titles/lauren-asher/the-fine-print/9780349433431/" target="_blank" rel="noopener">Little, Brown: The Fine Print by Lauren Asher</a></li>
+        <li><a href="https://www.fantasticfiction.com/h/ana-huang/kings-of-sin" target="_blank" rel="noopener">Fantastic Fiction: Kings of Sin by Ana Huang</a></li>
+        <li><a href="https://www.goodreads.com/series/314410" target="_blank" rel="noopener">Goodreads: Twisted series by Ana Huang</a></li>
+        <li><a href="https://thegreatestbooks.org/books/78123" target="_blank" rel="noopener">The Greatest Books: Archer's Voice by Mia Sheridan</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Madeline_Miller" target="_blank" rel="noopener">Wikipedia: Madeline Miller</a></li>
+        <li><a href="https://madelinemiller.com/" target="_blank" rel="noopener">Madeline Miller's official website</a></li>
+        <li><a href="https://www.bookreporter.com/reviews/galatea-a-short-story" target="_blank" rel="noopener">Bookreporter: Galatea</a></li>
+        <li><a href="https://www.fantasticfiction.com/t/liz-tomforde/windy-city" target="_blank" rel="noopener">Fantastic Fiction: Windy City series by Liz Tomforde</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Days_at_the_Morisaki_Bookshop" target="_blank" rel="noopener">Wikipedia: Days at the Morisaki Bookshop</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Jonaxx" target="_blank" rel="noopener">Wikipedia: Jonaxx</a> (list of her books)</li>
+        <li><a href="https://en.wikipedia.org/wiki/The_Alchemist_(novel)" target="_blank" rel="noopener">Wikipedia: The Alchemist</a></li>
+        <li>The posters on this page are my own designs, not the official book covers.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
+      <ul class="footer-links">
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="https://github.com/Phiaphie" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="#main">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
