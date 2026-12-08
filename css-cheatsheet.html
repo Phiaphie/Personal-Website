@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/cheatsheet.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -22,8 +23,9 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="resume.html">Resume</a></li>
         <li><a href="html-cheatsheet.html">HTML</a></li>
-        <li><a href="css-cheatsheet.html">CSS</a></li>
+        <li><a class="active" href="css-cheatsheet.html">CSS</a></li>
         <li><a href="js-cheatsheet.html">JavaScript</a></li>
+        <li><a href="reading.html">Reading</a></li>
       </ul>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -47,9 +49,8 @@
         <div class="sheet-tools">
           <div class="search-box">
             <label for="sheet-search" class="sr-only">Search this cheat sheet</label>
-            <input type="search" id="sheet-search" placeholder="Search… (press / to focus)" autocomplete="off">
+            <input type="search" id="sheet-search" placeholder="Search…" autocomplete="off">
           </div>
-          <span class="result-count" aria-live="polite"></span>
         </div>
         <ul class="toc" aria-label="Sections">
           <li><a href="#basics">Basics & selectors</a></li>
@@ -70,7 +71,7 @@
       <section class="sheet-group" id="basics" aria-labelledby="basics-title">
         <h2 id="basics-title">Basics & selectors <small>5 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="inline internal external link">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Three ways to add CSS</h3>
               <p>An external file is the best option because one stylesheet styles every page.</p>
@@ -82,9 +83,9 @@
 &lt;style&gt; p { color: navy; } &lt;/style&gt;
 
 &lt;!-- Inline (avoid) --&gt;
-&lt;p style=&quot;color: navy;&quot;&gt;Hi&lt;/p&gt;</code></pre></figure>
+&lt;p style=&quot;color: navy;&quot;&gt;Hi&lt;/p&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="class id element descendant">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Selectors</h3>
               <p>Target elements by tag, <code>.class</code>, <code>#id</code>, descendant, or a group separated by commas.</p>
@@ -93,9 +94,9 @@
 .card { }          /* class=&quot;card&quot; */
 #contact { }       /* id=&quot;contact&quot; */
 nav a { }          /* &lt;a&gt; inside &lt;nav&gt; */
-h1, h2 { }         /* both */</code></pre></figure>
+h1, h2 { }         /* both */</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="hover focus nth-child active">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Pseudo-classes</h3>
               <p>Style an element when it's in a certain state.</p>
@@ -103,18 +104,18 @@ h1, h2 { }         /* both */</code></pre></figure>
             <figure class="code-block"><pre><code>a:hover { color: coral; }
 input:focus { outline: 2px solid teal; }
 li:nth-child(odd) { background: #eee; }
-li:first-child { font-weight: bold; }</code></pre></figure>
+li:first-child { font-weight: bold; }</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="cascade priority important">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Specificity</h3>
               <p>When rules conflict, the more specific one wins: inline beats #id, #id beats .class, .class beats a tag. If they're equal, the last rule wins.</p>
             </div>
             <figure class="code-block"><pre><code>p { color: black; }        /* 0-0-1 */
 .intro { color: blue; }    /* 0-1-0  wins over p */
-#hero { color: red; }      /* 1-0-0  wins over both */</code></pre></figure>
+#hero { color: red; }      /* 1-0-0  wins over both */</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="custom properties var root theme">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>CSS variables</h3>
               <p>Store a value once and reuse it everywhere. My dark mode works by swapping these values.</p>
@@ -126,7 +127,7 @@ li:first-child { font-weight: bold; }</code></pre></figure>
 .btn {
   background: var(--accent);
   border-radius: var(--radius);
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -134,7 +135,7 @@ li:first-child { font-weight: bold; }</code></pre></figure>
       <section class="sheet-group" id="box" aria-labelledby="box-title">
         <h2 id="box-title">Box model & sizing <small>4 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="spacing box model">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>margin, border, padding</h3>
               <p>Every element is a box: content → padding → border → margin. Values go clockwise from the top.</p>
@@ -143,27 +144,27 @@ li:first-child { font-weight: bold; }</code></pre></figure>
   padding: 1.5rem;          /* inside space */
   border: 1px solid #ddd;
   margin: 0 auto 2rem;      /* top, sides, bottom */
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="reset width">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>box-sizing</h3>
               <p>With <code>border-box</code>, the width includes padding and border, so layouts are much easier. Put it at the top of every stylesheet.</p>
             </div>
             <figure class="code-block"><pre><code>*, *::before, *::after {
   box-sizing: border-box;
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="px rem em percent vw vh">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Units</h3>
               <p><code>px</code> is fixed. <code>rem</code> is relative to the root font size. <code>%</code> and <code>vw</code>/<code>vh</code> are relative to the parent or the screen.</p>
             </div>
             <figure class="code-block"><pre><code>h1   { font-size: 2.5rem; }
 .wrap { width: 90%; max-width: 1120px; }
-.hero { min-height: 80vh; }</code></pre></figure>
+.hero { min-height: 80vh; }</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="block inline none sticky absolute relative fixed">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>display &amp; position</h3>
               <p><code>display</code> sets how a box flows. <code>position: sticky</code> keeps my navigation bar at the top while you scroll.</p>
@@ -171,7 +172,7 @@ li:first-child { font-weight: bold; }</code></pre></figure>
             <figure class="code-block"><pre><code>.hidden { display: none; }
 .badge  { display: inline-block; }
 header  { position: sticky; top: 0; }
-.tag    { position: absolute; top: 8px; right: 8px; }</code></pre></figure>
+.tag    { position: absolute; top: 8px; right: 8px; }</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -179,7 +180,7 @@ header  { position: sticky; top: 0; }
       <section class="sheet-group" id="text-color" aria-labelledby="text-color-title">
         <h2 id="text-color-title">Colour & typography <small>2 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="color hex rgb gradient background">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Colours</h3>
               <p>Use names, hex, rgb() with transparency, or gradients.</p>
@@ -187,9 +188,9 @@ header  { position: sticky; top: 0; }
             <figure class="code-block"><pre><code>color: tomato;
 color: #1d2433;
 background: rgb(0 0 0 / 0.5);
-background: linear-gradient(90deg, hotpink, plum);</code></pre></figure>
+background: linear-gradient(90deg, hotpink, plum);</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="font-family google fonts typography">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Fonts</h3>
               <p>Always end with a fallback font. <code>clamp()</code> gives a font size that grows with the screen.</p>
@@ -201,7 +202,7 @@ background: linear-gradient(90deg, hotpink, plum);</code></pre></figure>
 h1 {
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 600;
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -209,7 +210,7 @@ h1 {
       <section class="sheet-group" id="layout" aria-labelledby="layout-title">
         <h2 id="layout-title">Flexbox & Grid <small>4 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="flex justify-content align-items gap">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Flexbox</h3>
               <p>A one-direction layout (a row or a column). It's great for navigation bars and centering.</p>
@@ -220,9 +221,9 @@ h1 {
   align-items: center;            /* cross axis */
   gap: 1rem;
   flex-wrap: wrap;
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="center middle place-items">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Centre anything</h3>
               <p>The quickest way to centre something both ways.</p>
@@ -230,9 +231,9 @@ h1 {
             <figure class="code-block"><pre><code>.box {
   display: grid;
   place-items: center;
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="grid template columns fr">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>CSS Grid</h3>
               <p>A two-direction layout with rows and columns. <code>fr</code> means a fraction of the free space.</p>
@@ -241,9 +242,9 @@ h1 {
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 2rem;
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="responsive grid minmax auto-fill">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Auto-fit grid</h3>
               <p>Cards wrap on their own with no media queries. My cheat sheet cards use this.</p>
@@ -253,7 +254,7 @@ h1 {
   grid-template-columns:
     repeat(auto-fill, minmax(320px, 1fr));
   gap: 1.25rem;
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -261,7 +262,7 @@ h1 {
       <section class="sheet-group" id="responsive" aria-labelledby="responsive-title">
         <h2 id="responsive-title">Responsive & motion <small>4 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="responsive breakpoint mobile tablet">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Media queries</h3>
               <p>Change styles at different screen widths. These are the breakpoints this site uses.</p>
@@ -273,9 +274,9 @@ h1 {
 /* Mobile */
 @media (max-width: 560px) {
   .form-row { grid-template-columns: 1fr; }
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="hover animation transform">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>transition</h3>
               <p>Smoothly animate a change, like a hover effect.</p>
@@ -285,9 +286,9 @@ h1 {
 }
 .card:hover {
   transform: translateY(-6px);
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="animation keyframes loop">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>@keyframes</h3>
               <p>A custom animation that can loop. My profile picture floats with this one.</p>
@@ -296,9 +297,9 @@ h1 {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-12px); }
 }
-.photo { animation: float 6s ease-in-out infinite; }</code></pre></figure>
+.photo { animation: float 6s ease-in-out infinite; }</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="pseudo-element content">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>::before / ::after</h3>
               <p>Add decorative content without extra HTML.</p>
@@ -309,12 +310,10 @@ h1 {
   width: 40px;
   height: 3px;
   background: coral;
-}</code></pre></figure>
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
-
-      <p class="no-results">No entries match your search. Try another word.</p>
 
       <section class="sheet-group" aria-labelledby="refs-title">
         <h2 id="refs-title">References I use</h2>
@@ -331,7 +330,7 @@ h1 {
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
+      <p>© 2026 Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
       <ul class="footer-links">
         <li><a href="html-cheatsheet.html">HTML</a></li>
         <li><a href="css-cheatsheet.html">CSS</a></li>

@@ -1,116 +1,113 @@
-/* ==========================================================
-   contact.js — home page only
-   - Typing effect in the hero
-   - Contact form validation
-   ========================================================== */
+// =====================================================
+// contact.js — code for the HOME page only
+//   1. Changing word in the intro ("I build things with ___")
+//   2. Character counter for the message box
+//   3. Checking the contact form before it is sent
+// =====================================================
 
-document.addEventListener("DOMContentLoaded", () => {
-  startTypingEffect();
-  setUpContactForm();
+
+// ---------- 1. Changing word in the intro ----------
+
+const changingWord = document.getElementById("typed");
+const words = ["HTML", "CSS", "JavaScript", "C++", "SQL"];
+let wordNumber = 0;
+
+// Every 1.5 seconds, show the next word in the list
+setInterval(function () {
+  wordNumber = wordNumber + 1;
+
+  // After the last word, go back to the first one
+  if (wordNumber === words.length) {
+    wordNumber = 0;
+  }
+
+  changingWord.textContent = words[wordNumber];
+}, 1500);
+
+
+// ---------- 2. Character counter ----------
+
+const messageBox = document.getElementById("message");
+const counter = document.getElementById("char-count");
+
+// Every time a key is typed, update "0 / 500"
+messageBox.addEventListener("input", function () {
+  counter.textContent = messageBox.value.length + " / 500";
 });
 
-/* ---------- Typing effect ---------- */
-function startTypingEffect() {
-  const target = document.querySelector("#typed");
-  if (!target) return;
 
-  const words = ["HTML", "CSS", "JavaScript", "C++", "SQL"];
-  let wordIndex = 0;
-  let letterIndex = words[0].length;
-  let deleting = true;
+// ---------- 3. Checking the contact form ----------
 
-  function tick() {
-    const word = words[wordIndex];
+const form = document.getElementById("contact-form");
+const statusMessage = document.getElementById("form-status");
 
-    if (deleting) {
-      letterIndex--;
-    } else {
-      letterIndex++;
-    }
-
-    target.textContent = word.slice(0, letterIndex);
-
-    let delay = deleting ? 70 : 120;
-
-    if (!deleting && letterIndex === word.length) {
-      deleting = true;
-      delay = 1600; // pause on the full word
-    } else if (deleting && letterIndex === 0) {
-      deleting = false;
-      wordIndex = (wordIndex + 1) % words.length;
-      delay = 300;
-    }
-
-    setTimeout(tick, delay);
-  }
-
-  setTimeout(tick, 1600);
+// Shows a red message under one box
+function showError(boxId, message) {
+  const box = document.getElementById(boxId);
+  const field = box.parentElement;                 // the <div class="field"> around it
+  field.classList.add("invalid");                  // red border (see style.css)
+  field.querySelector(".error-msg").textContent = message;
 }
 
-/* ---------- Contact form ---------- */
-function setUpContactForm() {
-  const form = document.querySelector("#contact-form");
-  if (!form) return;
+// Removes the red message under one box
+function clearError(boxId) {
+  const box = document.getElementById(boxId);
+  const field = box.parentElement;
+  field.classList.remove("invalid");
+  field.querySelector(".error-msg").textContent = "";
+}
 
-  const message = form.querySelector("#message");
-  const charCount = form.querySelector("#char-count");
-  const status = form.querySelector("#form-status");
+form.addEventListener("submit", function (event) {
+  // Stop the page from reloading so we can check the form first
+  event.preventDefault();
 
-  // Live character counter
-  message.addEventListener("input", () => {
-    charCount.textContent = `${message.value.length} / ${message.maxLength}`;
-  });
+  // Get what the person typed (trim removes extra spaces)
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const reason = document.getElementById("reason").value;
+  const message = document.getElementById("message").value.trim();
 
-  // Re-check a field as soon as the user leaves it
-  form.querySelectorAll("input, select, textarea").forEach((field) => {
-    field.addEventListener("blur", () => validateField(field));
-  });
+  let formIsOk = true;
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
+  // Check the name
+  if (name === "") {
+    showError("name", "Please enter your name.");
+    formIsOk = false;
+  } else {
+    clearError("name");
+  }
 
-    const fields = form.querySelectorAll("input, select, textarea");
-    let allValid = true;
-    fields.forEach((field) => {
-      if (!validateField(field)) allValid = false;
-    });
+  // Check the email (it needs an @ and a dot)
+  if (email.includes("@") && email.includes(".")) {
+    clearError("email");
+  } else {
+    showError("email", "Please enter a valid email.");
+    formIsOk = false;
+  }
 
-    if (!allValid) {
-      status.hidden = true;
-      form.querySelector(".invalid input, .invalid select, .invalid textarea").focus();
-      return;
-    }
+  // Check that a reason was picked
+  if (reason === "") {
+    showError("reason", "Please choose a reason.");
+    formIsOk = false;
+  } else {
+    clearError("reason");
+  }
 
-    const firstName = form.name.value.trim().split(" ")[0];
-    status.textContent = `Thanks, ${firstName}! This form is a demo with no server yet, so please email me at sophiavcastro15@gmail.com and I'll reply soon.`;
-    status.hidden = false;
+  // Check the message length
+  if (message.length < 10) {
+    showError("message", "Your message needs at least 10 characters.");
+    formIsOk = false;
+  } else {
+    clearError("message");
+  }
+
+  // If everything is OK, say thank you and empty the form
+  if (formIsOk) {
+    statusMessage.textContent = "Thanks, " + name + "! This form is a demo, so please email me at sophiavcastro15@gmail.com.";
+    statusMessage.hidden = false;
     form.reset();
-    charCount.textContent = `0 / ${message.maxLength}`;
-  });
-}
-
-/**
- * Checks one form field and shows an error under it.
- * Returns true when the field is valid.
- */
-function validateField(field) {
-  const wrapper = field.closest(".field");
-  const errorBox = wrapper.querySelector(".error-msg");
-  const value = field.value.trim();
-  let error = "";
-
-  if (field.required && value === "") {
-    error = "This field is required.";
-  } else if (field.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-    error = "Please enter a valid email address.";
-  } else if (field.id === "name" && value.length < 2) {
-    error = "Please enter at least 2 characters.";
-  } else if (field.id === "message" && value.length < 10) {
-    error = "Your message should be at least 10 characters.";
+    counter.textContent = "0 / 500";
+  } else {
+    statusMessage.hidden = true;
   }
-
-  wrapper.classList.toggle("invalid", error !== "");
-  field.setAttribute("aria-invalid", String(error !== ""));
-  errorBox.textContent = error;
-  return error === "";
-}
+});

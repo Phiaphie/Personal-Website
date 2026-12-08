@@ -835,8 +835,6 @@ kbd {
   paint-order: stroke fill;
 }
 
-.timeline-item.is-hidden { display: none; }
-
 .timeline-item header {
   display: flex;
   flex-wrap: wrap;
@@ -861,20 +859,6 @@ kbd {
 
 .timeline-item ul { margin: .25rem 0 0; padding-left: 1.2rem; }
 .timeline-item li { margin-bottom: .25rem; }
-
-details.more { margin-top: .5rem; }
-
-details.more summary {
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-weight: 600;
-  color: var(--accent);
-  list-style: none;
-}
-
-details.more summary::-webkit-details-marker { display: none; }
-details.more summary::before { content: "+ "; }
-details.more[open] summary::before { content: "− "; }
 
 .table-wrap {
   overflow-x: auto;
@@ -975,12 +959,6 @@ details.more[open] summary::before { content: "− "; }
   color: var(--ink);
 }
 
-.result-count {
-  font-family: var(--font-mono);
-  font-size: .85rem;
-  color: var(--muted);
-}
-
 .toc {
   display: flex;
   flex-wrap: wrap;
@@ -1055,8 +1033,6 @@ details.more[open] summary::before { content: "− "; }
   transform: translate(-2px, -3px) rotate(-.5deg);
   box-shadow: 7px 8px 0 var(--line);
 }
-
-.sheet-card.is-hidden { display: none; }
 
 .sheet-card-body { padding: 1.25rem 1.25rem .75rem; flex-grow: 1; }
 
@@ -1142,19 +1118,6 @@ details.more[open] summary::before { content: "− "; }
 
 .run-btn:hover { transform: translateY(-1px); }
 .run-btn:disabled { opacity: .6; cursor: wait; }
-
-.no-results {
-  display: none;
-  text-align: center;
-  padding: 2rem 1rem;
-  margin-bottom: 2rem;
-  background: var(--cream);
-  border: var(--stroke) solid var(--line);
-  border-radius: var(--radius);
-  color: var(--muted);
-}
-
-.no-results.show { display: block; }
 
 .tip {
   background: var(--yellow);
@@ -1327,17 +1290,6 @@ details.more[open] summary::before { content: "− "; }
 }
 
 /* ---------- 11. Animations ---------- */
-.reveal {
-  opacity: 0;
-  translate: 0 24px;
-  transition: opacity .7s ease, translate .7s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  translate: 0 0;
-}
-
 @keyframes float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -10px; }
@@ -1352,7 +1304,6 @@ details.more[open] summary::before { content: "− "; }
     animation: none !important;
     transition: none !important;
   }
-  .reveal { opacity: 1; translate: 0 0; }
   html { scroll-behavior: auto; }
 }
 
@@ -1428,7 +1379,6 @@ details.more[open] summary::before { content: "− "; }
   .copy-btn { opacity: 1; }
   .stickers { display: none; }
 }
-
 
 /* Hidden visually but still read by screen readers */
 .sr-only {

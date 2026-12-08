@@ -1,68 +1,55 @@
-/* ==========================================================
-   resume.js — resume page only
-   - Animate the skill bars when they scroll into view
-   - Filter the experience timeline by category
-   - Print / save as PDF button
-   ========================================================== */
+// =====================================================
+// resume.js — code for the RESUME page only
+//   1. Fill the skill bars
+//   2. Experience filter buttons
+//   3. Print button
+// =====================================================
 
-document.addEventListener("DOMContentLoaded", () => {
-  animateSkillBars();
-  setUpExperienceFilter();
-  setUpPrintButton();
-});
 
-function animateSkillBars() {
-  const skills = document.querySelectorAll(".skill");
+// ---------- 1. Fill the skill bars ----------
 
-  const fill = (skill) => {
-    const level = skill.dataset.level;
-    skill.querySelector(".skill-fill").style.width = `${level}%`;
-  };
+// Each skill has data-level="75" in the HTML.
+// We set the bar's width to that number, like 75%.
+const skills = document.querySelectorAll(".skill");
 
-  if (!("IntersectionObserver" in window)) {
-    skills.forEach(fill);
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        fill(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  skills.forEach((skill) => observer.observe(skill));
+for (const skill of skills) {
+  const level = skill.dataset.level;
+  const bar = skill.querySelector(".skill-fill");
+  bar.style.width = level + "%";
 }
 
-function setUpExperienceFilter() {
-  const buttons = document.querySelectorAll(".filter-btn");
-  const items = document.querySelectorAll(".timeline-item");
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
+// ---------- 2. Experience filter buttons ----------
 
-      // Move the "active" style to the clicked button
-      buttons.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-pressed", "false");
-      });
-      button.classList.add("active");
-      button.setAttribute("aria-pressed", "true");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const jobs = document.querySelectorAll(".timeline-item");
 
-      // Show items whose category list includes the filter
-      items.forEach((item) => {
-        const categories = item.dataset.category.split(" ");
-        const show = filter === "all" || categories.includes(filter);
-        item.classList.toggle("is-hidden", !show);
-      });
-    });
+for (const button of filterButtons) {
+  button.addEventListener("click", function () {
+    const chosen = button.dataset.filter;   // for example "healthcare"
+
+    // Make only the clicked button pink
+    for (const otherButton of filterButtons) {
+      otherButton.classList.remove("active");
+    }
+    button.classList.add("active");
+
+    // Show the jobs that match, hide the others
+    for (const job of jobs) {
+      if (chosen === "all" || job.dataset.category.includes(chosen)) {
+        job.style.display = "";        // show
+      } else {
+        job.style.display = "none";    // hide
+      }
+    }
   });
 }
 
-function setUpPrintButton() {
-  const button = document.querySelector("#print-btn");
-  if (button) button.addEventListener("click", () => window.print());
-}
+
+// ---------- 3. Print button ----------
+
+const printButton = document.getElementById("print-btn");
+
+printButton.addEventListener("click", function () {
+  window.print();   // opens the browser's print window
+});

@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/cheatsheet.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,9 +22,10 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="resume.html">Resume</a></li>
-        <li><a href="html-cheatsheet.html">HTML</a></li>
+        <li><a class="active" href="html-cheatsheet.html">HTML</a></li>
         <li><a href="css-cheatsheet.html">CSS</a></li>
         <li><a href="js-cheatsheet.html">JavaScript</a></li>
+        <li><a href="reading.html">Reading</a></li>
       </ul>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -47,9 +49,8 @@
         <div class="sheet-tools">
           <div class="search-box">
             <label for="sheet-search" class="sr-only">Search this cheat sheet</label>
-            <input type="search" id="sheet-search" placeholder="Search… (press / to focus)" autocomplete="off">
+            <input type="search" id="sheet-search" placeholder="Search…" autocomplete="off">
           </div>
-          <span class="result-count" aria-live="polite"></span>
         </div>
         <ul class="toc" aria-label="Sections">
           <li><a href="#structure">Document structure</a></li>
@@ -71,7 +72,7 @@
       <section class="sheet-group" id="structure" aria-labelledby="structure-title">
         <h2 id="structure-title">Document structure <small>4 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="doctype boilerplate">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;!DOCTYPE html&gt;</h3>
               <p>The first line of every page. It tells the browser to use modern HTML5 rules.</p>
@@ -80,9 +81,9 @@
 &lt;html lang=&quot;en&quot;&gt;
   &lt;head&gt;…&lt;/head&gt;
   &lt;body&gt;…&lt;/body&gt;
-&lt;/html&gt;</code></pre></figure>
+&lt;/html&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="viewport charset title">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;head&gt; + &lt;meta&gt;</h3>
               <p>Holds information <em>about</em> the page. The viewport meta tag is what makes a site responsive on phones.</p>
@@ -92,22 +93,22 @@
   &lt;meta name=&quot;viewport&quot;
         content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
   &lt;title&gt;My Page&lt;/title&gt;
-&lt;/head&gt;</code></pre></figure>
+&lt;/head&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="stylesheet external css js">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;link&gt; &amp; &lt;script&gt;</h3>
               <p>Connect a CSS file and a JavaScript file. <code>defer</code> runs the script after the HTML has loaded.</p>
             </div>
             <figure class="code-block"><pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
-&lt;script src=&quot;js/main.js&quot; defer&gt;&lt;/script&gt;</code></pre></figure>
+&lt;script src=&quot;js/main.js&quot; defer&gt;&lt;/script&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="comment">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;!-- comments --&gt;</h3>
               <p>Notes for yourself. The browser doesn't show them.</p>
             </div>
-            <figure class="code-block"><pre><code>&lt;!-- Navigation starts here --&gt;</code></pre></figure>
+            <figure class="code-block"><pre><code>&lt;!-- Navigation starts here --&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -115,24 +116,24 @@
       <section class="sheet-group" id="text" aria-labelledby="text-title">
         <h2 id="text-title">Text & links <small>4 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="heading title">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;h1&gt; – &lt;h6&gt;</h3>
               <p>Headings, from most to least important. Use one <code>&lt;h1&gt;</code> per page and don't skip levels.</p>
             </div>
             <figure class="code-block"><pre><code>&lt;h1&gt;Main title&lt;/h1&gt;
 &lt;h2&gt;Section&lt;/h2&gt;
-&lt;h3&gt;Sub-section&lt;/h3&gt;</code></pre></figure>
+&lt;h3&gt;Sub-section&lt;/h3&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="paragraph bold italic">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;p&gt;, &lt;strong&gt;, &lt;em&gt;</h3>
               <p>Paragraphs, plus strong importance (bold) and emphasis (italic).</p>
             </div>
             <figure class="code-block"><pre><code>&lt;p&gt;This is &lt;strong&gt;important&lt;/strong&gt;
-   and this is &lt;em&gt;emphasized&lt;/em&gt;.&lt;/p&gt;</code></pre></figure>
+   and this is &lt;em&gt;emphasized&lt;/em&gt;.&lt;/p&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="anchor link hyperlink mailto">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;a href&gt;</h3>
               <p>Links. Add <code>target="_blank"</code> with <code>rel="noopener"</code> to open in a new tab. <code>#id</code> jumps to part of the page.</p>
@@ -141,9 +142,9 @@
 &lt;a href=&quot;https://github.com&quot; target=&quot;_blank&quot;
    rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt;
 &lt;a href=&quot;#contact&quot;&gt;Jump to contact&lt;/a&gt;
-&lt;a href=&quot;mailto:me@email.com&quot;&gt;Email me&lt;/a&gt;</code></pre></figure>
+&lt;a href=&quot;mailto:me@email.com&quot;&gt;Email me&lt;/a&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="list bullet numbered">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</h3>
               <p>Unordered (bullets) and ordered (numbers) lists. Lists can be nested.</p>
@@ -155,7 +156,7 @@
 &lt;ol&gt;
   &lt;li&gt;Plan&lt;/li&gt;
   &lt;li&gt;Build&lt;/li&gt;
-&lt;/ol&gt;</code></pre></figure>
+&lt;/ol&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -163,16 +164,16 @@
       <section class="sheet-group" id="media" aria-labelledby="media-title">
         <h2 id="media-title">Images & media <small>3 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="image picture alt src">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;img&gt;</h3>
               <p>Shows an image. <code>alt</code> text is required for screen readers. It's also shown if the image fails to load.</p>
             </div>
             <figure class="code-block"><pre><code>&lt;img src=&quot;images/photo.jpg&quot;
      alt=&quot;Sophia smiling at a desk&quot;
-     width=&quot;300&quot; height=&quot;200&quot;&gt;</code></pre></figure>
+     width=&quot;300&quot; height=&quot;200&quot;&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="caption">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;figure&gt; + &lt;figcaption&gt;</h3>
               <p>Groups an image with its caption.</p>
@@ -180,15 +181,15 @@
             <figure class="code-block"><pre><code>&lt;figure&gt;
   &lt;img src=&quot;chart.png&quot; alt=&quot;Sales chart&quot;&gt;
   &lt;figcaption&gt;Sales in 2026&lt;/figcaption&gt;
-&lt;/figure&gt;</code></pre></figure>
+&lt;/figure&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="media mp4 mp3">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;video&gt; &amp; &lt;audio&gt;</h3>
               <p>Embed media. <code>controls</code> shows play and pause buttons.</p>
             </div>
             <figure class="code-block"><pre><code>&lt;video src=&quot;clip.mp4&quot; controls width=&quot;400&quot;&gt;&lt;/video&gt;
-&lt;audio src=&quot;song.mp3&quot; controls&gt;&lt;/audio&gt;</code></pre></figure>
+&lt;audio src=&quot;song.mp3&quot; controls&gt;&lt;/audio&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -196,7 +197,7 @@
       <section class="sheet-group" id="tables" aria-labelledby="tables-title">
         <h2 id="tables-title">Tables <small>2 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="table row column thead tbody tr td th">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;table&gt;</h3>
               <p>For data in rows and columns. Use <code>&lt;th&gt;</code> for headers and <code>scope</code> to say which cells they describe.</p>
@@ -209,9 +210,9 @@
   &lt;tbody&gt;
     &lt;tr&gt;&lt;td&gt;TECH1101&lt;/td&gt;&lt;td&gt;Web Fundamentals&lt;/td&gt;&lt;/tr&gt;
   &lt;/tbody&gt;
-&lt;/table&gt;</code></pre></figure>
+&lt;/table&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="merge cells">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>colspan &amp; rowspan</h3>
               <p>Make one cell stretch across several columns or rows.</p>
@@ -221,7 +222,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
   &lt;td rowspan=&quot;3&quot;&gt;Spans 3 rows&lt;/td&gt;
-&lt;/tr&gt;</code></pre></figure>
+&lt;/tr&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -229,7 +230,7 @@
       <section class="sheet-group" id="forms" aria-labelledby="forms-title">
         <h2 id="forms-title">Forms <small>4 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="form label input submit">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;form&gt; + &lt;label&gt;</h3>
               <p>Each input needs a <code>&lt;label&gt;</code>. Link them by matching <code>for</code> to the input's <code>id</code>.</p>
@@ -238,9 +239,9 @@
   &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
   &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
   &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
-&lt;/form&gt;</code></pre></figure>
+&lt;/form&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="email password number date checkbox radio">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Input types</h3>
               <p>Choosing the right <code>type</code> gives users the right keyboard on phones and free validation.</p>
@@ -250,9 +251,9 @@
 &lt;input type=&quot;number&quot; min=&quot;0&quot; max=&quot;10&quot;&gt;
 &lt;input type=&quot;date&quot;&gt;
 &lt;input type=&quot;checkbox&quot; id=&quot;agree&quot;&gt;
-&lt;input type=&quot;radio&quot; name=&quot;size&quot; value=&quot;s&quot;&gt;</code></pre></figure>
+&lt;input type=&quot;radio&quot; name=&quot;size&quot; value=&quot;s&quot;&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="dropdown option">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;select&gt; &amp; &lt;textarea&gt;</h3>
               <p>A dropdown menu and a multi-line text box.</p>
@@ -261,9 +262,9 @@
   &lt;option value=&quot;&quot;&gt;Choose…&lt;/option&gt;
   &lt;option value=&quot;web&quot;&gt;Web&lt;/option&gt;
 &lt;/select&gt;
-&lt;textarea id=&quot;msg&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;</code></pre></figure>
+&lt;textarea id=&quot;msg&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="required pattern placeholder">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>Validation attributes</h3>
               <p>Built-in checks: <code>required</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code> and <code>placeholder</code>.</p>
@@ -271,7 +272,7 @@
             <figure class="code-block"><pre><code>&lt;input type=&quot;text&quot; required minlength=&quot;2&quot;
        maxlength=&quot;40&quot; placeholder=&quot;Your name&quot;&gt;
 &lt;input type=&quot;text&quot; pattern=&quot;[0-9]{3}-[0-9]{3}-[0-9]{4}&quot;
-       placeholder=&quot;403-555-1234&quot;&gt;</code></pre></figure>
+       placeholder=&quot;403-555-1234&quot;&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
@@ -279,7 +280,7 @@
       <section class="sheet-group" id="semantic" aria-labelledby="semantic-title">
         <h2 id="semantic-title">Semantic layout <small>5 entries</small></h2>
         <div class="sheet-grid">
-          <article class="sheet-card" data-keywords="semantic layout landmarks">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;footer&gt;</h3>
               <p>Semantic elements describe what each part of the page is for. This helps screen readers and search engines.</p>
@@ -288,9 +289,9 @@
   &lt;nav&gt;…links…&lt;/nav&gt;
 &lt;/header&gt;
 &lt;main&gt;…page content…&lt;/main&gt;
-&lt;footer&gt;© 2026&lt;/footer&gt;</code></pre></figure>
+&lt;footer&gt;© 2026&lt;/footer&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="semantic">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;section&gt; &lt;article&gt; &lt;aside&gt;</h3>
               <p><code>section</code> is a themed group, <code>article</code> is a piece that makes sense on its own, and <code>aside</code> is side content.</p>
@@ -301,27 +302,27 @@
     &lt;h3&gt;My website&lt;/h3&gt;
   &lt;/article&gt;
 &lt;/section&gt;
-&lt;aside&gt;Related links&lt;/aside&gt;</code></pre></figure>
+&lt;aside&gt;Related links&lt;/aside&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="block inline container">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;div&gt; &amp; &lt;span&gt;</h3>
               <p>Containers with no meaning, used only for styling. Use them when no semantic element fits. <code>div</code> is a block and <code>span</code> is inline.</p>
             </div>
             <figure class="code-block"><pre><code>&lt;div class=&quot;card&quot;&gt;
   Price: &lt;span class=&quot;price&quot;&gt;$20&lt;/span&gt;
-&lt;/div&gt;</code></pre></figure>
+&lt;/div&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="attribute global">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>id &amp; class attributes</h3>
               <p>An <code>id</code> is unique (only one per page). A <code>class</code> can be reused on many elements.</p>
             </div>
             <figure class="code-block"><pre><code>&lt;section id=&quot;contact&quot; class=&quot;section dark&quot;&gt;
   …
-&lt;/section&gt;</code></pre></figure>
+&lt;/section&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
-          <article class="sheet-card" data-keywords="accordion toggle collapse">
+          <article class="sheet-card">
             <div class="sheet-card-body">
               <h3>&lt;details&gt; + &lt;summary&gt;</h3>
               <p>A built-in expand and collapse box that needs no JavaScript. I use it on my resume.</p>
@@ -329,12 +330,10 @@
             <figure class="code-block"><pre><code>&lt;details&gt;
   &lt;summary&gt;Show more&lt;/summary&gt;
   &lt;p&gt;Hidden content here.&lt;/p&gt;
-&lt;/details&gt;</code></pre></figure>
+&lt;/details&gt;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
           </article>
         </div>
       </section>
-
-      <p class="no-results">No entries match your search. Try another word.</p>
 
       <section class="sheet-group" aria-labelledby="refs-title">
         <h2 id="refs-title">References I use</h2>
@@ -350,7 +349,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
+      <p>© 2026 Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
       <ul class="footer-links">
         <li><a href="html-cheatsheet.html">HTML</a></li>
         <li><a href="css-cheatsheet.html">CSS</a></li>

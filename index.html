@@ -20,11 +20,12 @@
     <nav class="nav container" aria-label="Main navigation">
       <a class="logo" href="index.html"><span class="logo-mark">SC</span> Sophia Castro</a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="index.html">Home</a></li>
         <li><a href="resume.html">Resume</a></li>
         <li><a href="html-cheatsheet.html">HTML</a></li>
         <li><a href="css-cheatsheet.html">CSS</a></li>
         <li><a href="js-cheatsheet.html">JavaScript</a></li>
+        <li><a href="reading.html">Reading</a></li>
       </ul>
       <div class="nav-actions">
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
@@ -64,32 +65,32 @@
     <!-- Site pages -->
     <section class="section section-alt" aria-labelledby="explore-title">
       <div class="container">
-        <div class="on-sky reveal" style="margin-bottom: 2rem;">
+        <div class="on-sky" style="margin-bottom: 2rem;">
           <span class="eyebrow">Explore</span>
           <h2 id="explore-title">What's on this site</h2>
           <p class="lead" style="margin: 0;">My resume, plus the cheat sheets I keep as I learn web development this term.</p>
         </div>
 
         <div class="grid page-cards">
-          <a class="card page-card reveal" href="resume.html">
+          <a class="card page-card" href="resume.html">
             <span class="icon">CV</span>
             <h3>Resume</h3>
             <p>My education, work experience, skills and certifications.</p>
             <span class="arrow">Open →</span>
           </a>
-          <a class="card page-card reveal" href="html-cheatsheet.html">
+          <a class="card page-card" href="html-cheatsheet.html">
             <span class="icon">&lt;/&gt;</span>
             <h3>HTML Cheat Sheet</h3>
             <p>Page structure, semantic elements, tables, forms and media.</p>
             <span class="arrow">Open →</span>
           </a>
-          <a class="card page-card reveal" href="css-cheatsheet.html">
+          <a class="card page-card" href="css-cheatsheet.html">
             <span class="icon">{ }</span>
             <h3>CSS Cheat Sheet</h3>
             <p>Selectors, the box model, Flexbox, Grid and responsive design.</p>
             <span class="arrow">Open →</span>
           </a>
-          <a class="card page-card reveal" href="js-cheatsheet.html">
+          <a class="card page-card" href="js-cheatsheet.html">
             <span class="icon">JS</span>
             <h3>JavaScript Cheat Sheet</h3>
             <p>Variables, functions, arrays, the DOM and events, with examples you can run.</p>
@@ -102,7 +103,7 @@
     <!-- About -->
     <section class="section" aria-labelledby="about-title">
       <div class="container about-grid">
-        <div class="card card-yellow card-grid reveal">
+        <div class="card card-yellow card-grid">
           <span class="eyebrow">A little about me!</span>
           <h2 id="about-title">A career change, one line of code at a time</h2>
           <p>I grew up in Pampanga, Philippines, and studied Medical Technology and Medical Laboratory Science before working as a laboratory technician. Lab work taught me to be precise, follow procedures and check my results, and those habits carry over well to programming.</p>
@@ -116,7 +117,7 @@
             <li class="badge">Git &amp; GitHub</li>
           </ul>
         </div>
-        <div class="card card-blue card-grid reveal">
+        <div class="card card-blue card-grid">
           <h3>My journey so far ✦</h3>
           <ol class="journey">
             <li><strong>Medical Technology</strong><br>Angeles University Foundation, 2018–2019</li>
@@ -132,7 +133,7 @@
     <!-- Contact -->
     <section class="section section-alt" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
-        <div class="card contact-card reveal">
+        <div class="card contact-card">
           <span class="eyebrow">Contact</span>
           <h2 id="contact-title">Let's connect</h2>
           <p class="lead">I'm open to co-op placements, internships and junior roles. Send me a message.</p>
@@ -143,7 +144,7 @@
           </ul>
         </div>
 
-        <form class="card reveal" id="contact-form" novalidate>
+        <form class="card" id="contact-form" novalidate>
           <div class="form-row">
             <div class="field">
               <label for="name">Name</label>
@@ -180,7 +181,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
+      <p>© 2026 Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
       <ul class="footer-links">
         <li><a href="resume.html">Resume</a></li>
         <li><a href="https://github.com/Phiaphie" target="_blank" rel="noopener">GitHub</a></li>
