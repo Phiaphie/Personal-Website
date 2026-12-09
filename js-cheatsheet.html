@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sophia Castro's JavaScript cheat sheet with runnable examples: variables, functions, arrays, objects, DOM and events.">
+  <title>JavaScript Cheat Sheet | Sophia Castro</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Gaegu:wght@700&family=Quicksand:wght@500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/cheatsheet.js" defer></script>
+  <script src="js/js-demos.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="index.html"><span class="logo-mark">SC</span> Sophia Castro</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="html-cheatsheet.html">HTML</a></li>
+        <li><a href="css-cheatsheet.html">CSS</a></li>
+        <li><a class="active" href="js-cheatsheet.html">JavaScript</a></li>
+        <li><a href="reading.html">Reading</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch theme">☾</button>
+        <button class="icon-btn menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" aria-label="Open menu"><span class="bar"></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="sheet-hero">
+      <div class="stickers" aria-hidden="true">
+        <span class="cloud" style="top: 14%; right: 6%;"></span>
+        <span class="star" style="bottom: 12%; right: 10%; font-size: 2.4rem;">★</span>
+        <span class="heart" style="top: 10%; left: 2%; font-size: 2rem; animation-delay: -2s;">&#x2665;&#xFE0E;</span>
+      </div>
+      <div class="container">
+        <div class="sheet-intro">
+        <span class="eyebrow">My cheat sheet</span>
+        <h1>JavaScript Cheat Sheet</h1>
+        <p class="lead">Notes on how JavaScript works, with a ▶ Run button on most entries so you can see the result right on the page.</p>
+        <div class="sheet-tools">
+          <div class="search-box">
+            <label for="sheet-search" class="sr-only">Search this cheat sheet</label>
+            <input type="search" id="sheet-search" placeholder="Search…" autocomplete="off">
+          </div>
+        </div>
+        <ul class="toc" aria-label="Sections">
+          <li><a href="#basics">Basics</a></li>
+          <li><a href="#logic">Logic & loops</a></li>
+          <li><a href="#functions">Functions</a></li>
+          <li><a href="#data">Arrays & objects</a></li>
+          <li><a href="#dom">DOM & events</a></li>
+          <li><a href="#useful">Useful extras</a></li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <aside class="tip">
+        <p><strong>My tip:</strong> Use <code>console.log()</code> often. Press <kbd>F12</kbd> and open the <strong>Console</strong> tab to see your values and any errors (red text tells you the file and line number).</p>
+      </aside>
+
+      <section class="sheet-group" id="basics" aria-labelledby="basics-title">
+        <h2 id="basics-title">Basics <small>4 entries</small></h2>
+        <div class="sheet-grid">
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>let, const, var</h3>
+              <p>Use <code>const</code> by default and <code>let</code> when the value will change. Avoid <code>var</code>.</p>
+            </div>
+            <figure class="code-block"><pre><code>const name = &quot;Sophia&quot;;
+let age = 26;
+age = age + 1;          // ok, let can change
+// name = &quot;Sam&quot;;        // error! const can&#x27;t
+console.log(name, age);</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="variables">▶ Run example</button>
+            <output class="demo-output" id="out-variables">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Data types</h3>
+              <p>string, number, boolean, null, undefined, object and array. <code>typeof</code> tells you which one a value is.</p>
+            </div>
+            <figure class="code-block"><pre><code>typeof &quot;hi&quot;;       // &quot;string&quot;
+typeof 42;         // &quot;number&quot;
+typeof true;       // &quot;boolean&quot;
+typeof [1, 2];     // &quot;object&quot; (arrays are objects)
+typeof undefined;  // &quot;undefined&quot;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="types">▶ Run example</button>
+            <output class="demo-output" id="out-types">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Template literals</h3>
+              <p>Use backticks to put variables inside a string with <code>${ }</code>.</p>
+            </div>
+            <figure class="code-block"><pre><code>const city = &quot;Calgary&quot;;
+const msg = `I live in ${city}!`;
+// &quot;I live in Calgary!&quot;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="template">▶ Run example</button>
+            <output class="demo-output" id="out-template">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Operators</h3>
+              <p>Always use <code>===</code> (strict equal). It checks the value <em>and</em> the type.</p>
+            </div>
+            <figure class="code-block"><pre><code>5 === &quot;5&quot;;   // false (different types)
+5 == &quot;5&quot;;    // true  (avoid!)
+10 % 3;      // 1  (remainder)
+true &amp;&amp; false; // false
+true || false; // true</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="operators">▶ Run example</button>
+            <output class="demo-output" id="out-operators">Click "Run example" to see the result.</output>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet-group" id="logic" aria-labelledby="logic-title">
+        <h2 id="logic-title">Logic & loops <small>3 entries</small></h2>
+        <div class="sheet-grid">
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>if / else if / else</h3>
+              <p>Run different code depending on a condition.</p>
+            </div>
+            <figure class="code-block"><pre><code>const grade = 82;
+if (grade &gt;= 90) {
+  console.log(&quot;A&quot;);
+} else if (grade &gt;= 80) {
+  console.log(&quot;B&quot;);
+} else {
+  console.log(&quot;Keep going!&quot;);
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="ifelse">▶ Run example</button>
+            <output class="demo-output" id="out-ifelse">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Ternary operator</h3>
+              <p>A short if/else that gives back a value.</p>
+            </div>
+            <figure class="code-block"><pre><code>const hour = new Date().getHours();
+const greeting = hour &lt; 12 ? &quot;Good morning&quot; : &quot;Good afternoon&quot;;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="ternary">▶ Run example</button>
+            <output class="demo-output" id="out-ternary">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>for &amp; for...of loops</h3>
+              <p>Repeat code. <code>for...of</code> is the easiest way to go through an array.</p>
+            </div>
+            <figure class="code-block"><pre><code>for (let i = 1; i &lt;= 3; i++) {
+  console.log(&quot;Count:&quot;, i);
+}
+
+const langs = [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JS&quot;];
+for (const lang of langs) {
+  console.log(lang);
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="loops">▶ Run example</button>
+            <output class="demo-output" id="out-loops">Click "Run example" to see the result.</output>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet-group" id="functions" aria-labelledby="functions-title">
+        <h2 id="functions-title">Functions <small>2 entries</small></h2>
+        <div class="sheet-grid">
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Function declaration</h3>
+              <p>A reusable block of code. It takes <em>parameters</em> and can <code>return</code> a value.</p>
+            </div>
+            <figure class="code-block"><pre><code>function add(a, b) {
+  return a + b;
+}
+add(2, 3); // 5</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="functionDecl">▶ Run example</button>
+            <output class="demo-output" id="out-functionDecl">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Arrow functions</h3>
+              <p>A shorter way to write a function. You'll see them often in event listeners and array methods.</p>
+            </div>
+            <figure class="code-block"><pre><code>const square = (n) =&gt; n * n;
+const greet = (name = &quot;friend&quot;) =&gt; `Hi, ${name}!`;
+square(4);   // 16
+greet();     // &quot;Hi, friend!&quot;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="arrow">▶ Run example</button>
+            <output class="demo-output" id="out-arrow">Click "Run example" to see the result.</output>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet-group" id="data" aria-labelledby="data-title">
+        <h2 id="data-title">Arrays & objects <small>4 entries</small></h2>
+        <div class="sheet-grid">
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Array methods</h3>
+              <p><code>push</code> adds an item, <code>length</code> counts items, and <code>includes</code> checks if a value is there. Index numbers start at <strong>0</strong>.</p>
+            </div>
+            <figure class="code-block"><pre><code>const skills = [&quot;HTML&quot;, &quot;CSS&quot;];
+skills.push(&quot;JavaScript&quot;);
+skills[0];            // &quot;HTML&quot;
+skills.length;        // 3
+skills.includes(&quot;CSS&quot;); // true</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="arrays">▶ Run example</button>
+            <output class="demo-output" id="out-arrays">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>map, filter, forEach</h3>
+              <p><code>map</code> changes every item, <code>filter</code> keeps only the items that match, and <code>forEach</code> runs code for each item.</p>
+            </div>
+            <figure class="code-block"><pre><code>const nums = [1, 2, 3, 4, 5, 6];
+const doubled = nums.map(n =&gt; n * 2);
+const evens = nums.filter(n =&gt; n % 2 === 0);
+// doubled: [2,4,6,8,10,12]
+// evens:   [2,4,6]</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="mapFilter">▶ Run example</button>
+            <output class="demo-output" id="out-mapFilter">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Objects</h3>
+              <p>Key-value pairs that describe one thing. Read a value with dot notation.</p>
+            </div>
+            <figure class="code-block"><pre><code>const student = {
+  name: &quot;Sophia&quot;,
+  school: &quot;Bow Valley College&quot;,
+  courses: 5
+};
+student.name;        // &quot;Sophia&quot;
+student.courses += 1;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="objects">▶ Run example</button>
+            <output class="demo-output" id="out-objects">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>JSON</h3>
+              <p>Turn an object into text to save or send it, and turn the text back into an object.</p>
+            </div>
+            <figure class="code-block"><pre><code>const text = JSON.stringify({ theme: &quot;dark&quot; });
+// &#x27;{&quot;theme&quot;:&quot;dark&quot;}&#x27;
+const obj = JSON.parse(text);
+obj.theme; // &quot;dark&quot;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="json">▶ Run example</button>
+            <output class="demo-output" id="out-json">Click "Run example" to see the result.</output>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet-group" id="dom" aria-labelledby="dom-title">
+        <h2 id="dom-title">DOM & events <small>5 entries</small></h2>
+        <div class="sheet-grid">
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Selecting elements</h3>
+              <p><code>querySelector</code> uses CSS selectors to find the first match. <code>querySelectorAll</code> finds all of them.</p>
+            </div>
+            <figure class="code-block"><pre><code>const title = document.querySelector(&quot;h1&quot;);
+const cards = document.querySelectorAll(&quot;.sheet-card&quot;);
+console.log(cards.length);</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="select">▶ Run example</button>
+            <output class="demo-output" id="out-select">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Changing content &amp; style</h3>
+              <p>Change text with <code>textContent</code> and style with <code>classList</code>. This is how the dark mode button works.</p>
+            </div>
+            <figure class="code-block"><pre><code>const box = document.querySelector(&quot;#demo-box&quot;);
+box.textContent = &quot;Changed by JavaScript!&quot;;
+box.classList.toggle(&quot;highlight&quot;);
+box.style.borderColor = &quot;coral&quot;;</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="changeDom">▶ Run example</button>
+            <output class="demo-output" id="out-changeDom">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>addEventListener</h3>
+              <p>Run a function when something happens: <code>click</code>, <code>input</code>, <code>submit</code>, <code>keydown</code> and more.</p>
+            </div>
+            <figure class="code-block"><pre><code>let clicks = 0;
+const btn = document.querySelector(&quot;#my-btn&quot;);
+btn.addEventListener(&quot;click&quot;, () =&gt; {
+  clicks++;
+  btn.textContent = `Clicked ${clicks} times`;
+});</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="events">▶ Run example</button>
+            <output class="demo-output" id="out-events">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Creating elements</h3>
+              <p>Build new HTML with JavaScript and add it to the page.</p>
+            </div>
+            <figure class="code-block"><pre><code>const li = document.createElement(&quot;li&quot;);
+li.textContent = &quot;New item&quot;;
+document.querySelector(&quot;ul&quot;).appendChild(li);</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="create">▶ Run example</button>
+            <output class="demo-output" id="out-create">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Form submit + preventDefault</h3>
+              <p>Stop the page from reloading so JavaScript can check the form first. My contact form does this.</p>
+            </div>
+            <figure class="code-block"><pre><code>form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  if (form.email.value === &quot;&quot;) {
+    alert(&quot;Email is required&quot;);
+  }
+});</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet-group" id="useful" aria-labelledby="useful-title">
+        <h2 id="useful-title">Useful extras <small>4 entries</small></h2>
+        <div class="sheet-grid">
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>localStorage</h3>
+              <p>Saves small pieces of data in the browser, and they stay even after a refresh. That's how this site remembers your theme.</p>
+            </div>
+            <figure class="code-block"><pre><code>localStorage.setItem(&quot;visits&quot;, 1);
+const visits = localStorage.getItem(&quot;visits&quot;);
+localStorage.removeItem(&quot;visits&quot;);</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="storage">▶ Run example</button>
+            <output class="demo-output" id="out-storage">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>setTimeout &amp; setInterval</h3>
+              <p>Run code later, or run it over and over. The typing effect on my home page uses <code>setTimeout</code>.</p>
+            </div>
+            <figure class="code-block"><pre><code>setTimeout(() =&gt; console.log(&quot;1 second later&quot;), 1000);
+
+const id = setInterval(() =&gt; console.log(&quot;tick&quot;), 500);
+clearInterval(id); // stop it</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="timer">▶ Run example</button>
+            <output class="demo-output" id="out-timer">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>Math &amp; random numbers</h3>
+              <p>Get a random whole number between min and max.</p>
+            </div>
+            <figure class="code-block"><pre><code>const roll = Math.floor(Math.random() * 6) + 1;
+Math.round(4.6); // 5
+Math.max(3, 9, 2); // 9</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="random">▶ Run example</button>
+            <output class="demo-output" id="out-random">Click "Run example" to see the result.</output>
+          </article>
+          <article class="sheet-card">
+            <div class="sheet-card-body">
+              <h3>try / catch</h3>
+              <p>Handle errors so one problem doesn't break the whole page.</p>
+            </div>
+            <figure class="code-block"><pre><code>try {
+  JSON.parse(&quot;not json&quot;);
+} catch (error) {
+  console.log(&quot;Oops:&quot;, error.message);
+}</code></pre><button class="copy-btn" type="button">Copy</button></figure>
+            <button class="run-btn" type="button" data-demo="trycatch">▶ Run example</button>
+            <output class="demo-output" id="out-trycatch">Click "Run example" to see the result.</output>
+          </article>
+        </div>
+      </section>
+
+      <section class="sheet-group" aria-labelledby="refs-title">
+        <h2 id="refs-title">References I use</h2>
+        <ul class="ref-list">
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank" rel="noopener">MDN: JavaScript Guide</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction" target="_blank" rel="noopener">MDN: Introduction to the DOM</a></li>
+          <li><a href="https://javascript.info/" target="_blank" rel="noopener">javascript.info — The Modern JavaScript Tutorial</a></li>
+          <li><a href="https://www.w3schools.com/js/" target="_blank" rel="noopener">W3Schools JavaScript Tutorial</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Sophia Castro · TECH1101 Final Project, Bow Valley College</p>
+      <ul class="footer-links">
+        <li><a href="html-cheatsheet.html">HTML</a></li>
+        <li><a href="css-cheatsheet.html">CSS</a></li>
+        <li><a href="js-cheatsheet.html">JavaScript</a></li>
+        <li><a href="#main">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+</html>
