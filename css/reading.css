@@ -6,9 +6,8 @@
    2. Horizontal poster scroll
    3. Poster cards (front + back, flip effect)
    4. Hint under the shelf
-   5. Jonaxx corner
-   6. Table + authors cards
-   7. Responsive
+   5. Table + authors cards
+   6. Responsive
    ========================================================== */
 
 /* Extra poster colours for this page */
@@ -269,53 +268,7 @@
   color: var(--ink);
 }
 
-/* ---------- 5. Jonaxx corner ---------- */
-.jonaxx { margin-bottom: 3rem; }
-
-.jonaxx-intro { margin-bottom: 1.75rem; }
-
-.jonaxx-grid {
-  columns: 3 280px;            /* a masonry-style layout: cards flow down columns */
-  column-gap: 1.5rem;
-}
-
-.jonaxx-card {
-  break-inside: avoid;         /* keep each card in one piece */
-  margin-bottom: 1.5rem;
-  background-image: var(--grid);
-}
-
-.jonaxx-card:nth-child(4n + 1) { background-color: var(--pink); }
-.jonaxx-card:nth-child(4n + 2) { background-color: var(--blue); }
-.jonaxx-card:nth-child(4n + 3) { background-color: var(--yellow); }
-.jonaxx-card:nth-child(4n + 4) { background-color: var(--lilac); }
-
-.jonaxx-card h3 {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-}
-
-.jonaxx-card h3 small {
-  display: grid;
-  place-items: center;
-  min-width: 2rem;
-  height: 2rem;
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  background: var(--cream);
-  font-size: .85rem;
-}
-
-.jonaxx-card ul {
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.jonaxx-card li { margin-bottom: .2rem; }
-
-/* ---------- 6. Table + authors cards ---------- */
+/* ---------- 5. Table + authors cards ---------- */
 .shelf-info {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -333,7 +286,7 @@
 
 .facts li { margin-bottom: .6rem; }
 
-/* ---------- 7. Responsive ---------- */
+/* ---------- 6. Responsive ---------- */
 @media (max-width: 860px) {
   .shelf-info { grid-template-columns: 1fr; }
 }
