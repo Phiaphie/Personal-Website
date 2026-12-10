@@ -1380,6 +1380,120 @@ kbd {
   .stickers { display: none; }
 }
 
+/* Print — turns the resume page into a formal, black-and-white resume */
+@page { size: letter; margin: 0.6in 0.7in; }
+
+@media print {
+  /* Hide everything that only belongs on the website */
+  .site-header, .site-footer, .back-to-top, .filter-bar, .no-print, .stickers,
+  .resume-header img, .resume-header .eyebrow, .contact-list .icon,
+  .skill-track, .skill-label span:last-child { display: none !important; }
+
+  /* Strip the diary look: no colours, outlines, shadows, tilts or grid paper */
+  *, *::before, *::after {
+    background: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    color: #000 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  body {
+    font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .container { width: 100%; margin: 0; }
+
+  /* Header: name, title and contact details centred at the top */
+  .resume-header {
+    display: block;
+    text-align: center;
+    margin: 0 0 14pt;
+    padding: 0 0 10pt;
+    border: none;
+    border-bottom: 1.5pt solid #000;
+    border-radius: 0;
+  }
+
+  .resume-header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24pt;
+    font-weight: 700;
+    letter-spacing: .04em;
+    margin: 0;
+  }
+
+  .resume-header .lead { font-size: 11pt; font-style: italic; max-width: none; }
+
+  .contact-list { justify-content: center; gap: 0 .6em; margin-top: 4pt; font-size: 10pt; }
+  .contact-list li + li::before { content: "|"; margin-right: .6em; }
+  .contact-list a { text-decoration: none; font-weight: 400; }
+
+  /* One column: profile and experience first, skills at the end */
+  .resume-layout { display: flex; flex-direction: column; gap: 0; padding: 0; }
+  .resume-main { display: block; order: 1; }
+  .resume-sidebar { display: block; order: 2; position: static; }
+
+  .card {
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0 0 12pt;
+    break-inside: avoid;
+  }
+
+  /* Section headings: small capitals with a line underneath */
+  .resume-main h2,
+  .resume-sidebar h2 {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11.5pt;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin: 0 0 6pt;
+    padding-bottom: 2pt;
+    border-bottom: .75pt solid #000;
+  }
+
+  .resume-main h2::after,
+  .resume-sidebar h2::after { display: none; }
+
+  /* Experience: plain list, job title on the left, dates on the right */
+  .timeline { border: none; padding: 0; }
+  .timeline-item { padding: 0 0 8pt; break-inside: avoid; }
+  .timeline-item::before { display: none; }
+  .timeline-item { display: block !important; }   /* show every job, even if a filter was used */
+  .timeline-item h3 { font-family: inherit; font-size: 11pt; font-weight: 700; }
+  .timeline-item time { border: none; padding: 0; font-family: inherit; font-size: 10pt; }
+  .timeline-item .org { font-style: italic; margin: 0 0 2pt; }
+  .timeline-item ul { margin: 0; padding-left: 14pt; }
+  .timeline-item li { margin: 0; }
+
+  /* Tables: simple lines, no colour */
+  .table-wrap { border: none; border-radius: 0; overflow: visible; }
+  .data-table { font-size: 10pt; }
+  .data-table caption { display: none; }
+  .data-table th, .data-table td { padding: 2pt 6pt 2pt 0; border-bottom: .5pt solid #999; }
+  .data-table thead th { font-family: inherit; font-size: 10pt; font-weight: 700; border-bottom: .75pt solid #000; }
+
+  /* Skills and strengths become comma-separated lines of text */
+  .skill { display: inline; margin: 0; }
+  .skill-label { display: inline; font-weight: 400; font-size: inherit; }
+  .skill:not(:last-of-type) .skill-label span:first-child::after { content: ", "; }
+
+  .tag-list { display: block; }
+  .tag-list li { display: inline; }
+  .badge { border: none; padding: 0; font-size: inherit; font-weight: 400; }
+  .tag-list li:not(:last-child)::after { content: ", "; }
+
+  a { color: #000; }
+}
+
 /* Hidden visually but still read by screen readers */
 .sr-only {
   position: absolute;
