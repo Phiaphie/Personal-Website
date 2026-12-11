@@ -1,48 +1,57 @@
 # Sophia Castro — Personal Website
 
-My personal portfolio website, built for the TECH1101 (Web and Internet Fundamentals) final project at Bow Valley College.
+My personal website, built for the TECH1101 (Web and Internet Fundamentals) final project at Bow Valley College.
 
-**Live site:** https://phiaphie.github.io/sophia-portfolio/
+**Live site:** https://phiaphie.github.io/Personal-Website/
 
 ## Pages
 
 | Page | Category | File |
 | --- | --- | --- |
 | Home | Landing page + contact form | `index.html` |
-| Resume | 4. Resume Page | `resume.html` |
-| HTML Cheat Sheet | 1. HTML Cheat Sheet | `html-cheatsheet.html` |
-| CSS Cheat Sheet | 2. CSS Cheat Sheet | `css-cheatsheet.html` |
-| JavaScript Cheat Sheet | 3. JavaScript Cheat Sheet | `js-cheatsheet.html` |
+| Resume | Resume Page | `resume.html` |
+| HTML Cheat Sheet | HTML Cheat Sheet (22 entries) | `html-cheatsheet.html` |
+| CSS Cheat Sheet | CSS Cheat Sheet (19 entries) | `css-cheatsheet.html` |
+| JavaScript Cheat Sheet | JavaScript Cheat Sheet (22 entries) | `js-cheatsheet.html` |
+| Reading | Hobby Page | `reading.html` |
 
 ## Features
 
-- Same navigation bar on every page, with a hamburger menu on small screens
-- Responsive layout for mobile, tablet and laptop (CSS Grid, Flexbox, media queries)
-- Light/dark theme toggle, saved in `localStorage`
-- Live search filter and copy-to-clipboard buttons on every cheat sheet
-- Runnable examples on the JavaScript cheat sheet
-- Animated skill bars, experience filter and expandable details on the resume
-- Contact form with JavaScript validation
+- "My Diary" pastel scrapbook design with sticker-style outlines and floating decorations
+- Same navigation bar on every page, with a ☰ menu on small screens
+- Responsive layout for phone, tablet and laptop (CSS Grid, Flexbox, media queries)
+- Light/dark mode button, saved in `localStorage`
+- Search box and Copy buttons on every cheat sheet
+- Run buttons with live examples on the JavaScript cheat sheet
+- Skill bars and an experience filter on the resume
+- Print button that turns the resume into a formal black-and-white resume
+- Contact form with JavaScript validation and a character counter
+- Bookshelf of 34 books that scrolls sideways, flips on click and filters by genre
 
 ## Folder structure
 
 ```
-sophia-portfolio/
+Personal-Website/
 ├── index.html
 ├── resume.html
 ├── html-cheatsheet.html
 ├── css-cheatsheet.html
 ├── js-cheatsheet.html
+├── reading.html
 ├── css/
-│   └── style.css
+│   ├── style.css       (shared styles for every page, dark mode, print resume)
+│   └── reading.css     (bookshelf, flip and book spine styles)
 ├── js/
-│   ├── main.js        (shared: nav, theme, cheat sheet search, copy buttons)
-│   ├── contact.js     (home page form validation)
-│   ├── resume.js      (skill bars, filter, details)
-│   └── js-demos.js    (runnable JavaScript examples)
+│   ├── main.js         (every page: dark mode, ☰ menu, back-to-top)
+│   ├── contact.js      (home: changing word, character counter, form check)
+│   ├── resume.js       (resume: skill bars, filter, print)
+│   ├── cheatsheet.js   (cheat sheets: search, copy buttons)
+│   ├── js-demos.js     (JavaScript cheat sheet: Run buttons)
+│   └── reading.js      (reading: arrows, flip, genre filter, covers)
 └── images/
     ├── avatar.svg
-    └── favicon.svg
+    ├── favicon.svg
+    └── books/          (book covers)
 ```
 
 ## Run locally
@@ -53,4 +62,5 @@ Open `index.html` in a browser, or use the VS Code **Live Server** extension.
 
 - [MDN Web Docs](https://developer.mozilla.org/)
 - [W3Schools](https://www.w3schools.com/)
-- Fonts from [Google Fonts](https://fonts.google.com/) (Fredoka, Quicksand, JetBrains Mono)
+- Fonts from [Google Fonts](https://fonts.google.com/) (Fredoka, Gaegu, Quicksand, JetBrains Mono)
+- Book cover images belong to their authors and publishers. Covers found on Pinterest.
