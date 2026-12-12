@@ -587,7 +587,7 @@ kbd {
 .sticker-1 { top: 12%; left: -18%; transform: rotate(-6deg); background: var(--yellow) !important; }
 .sticker-2 { bottom: 8%; right: -14%; transform: rotate(4deg); background: var(--blue) !important; }
 
-.page-cards { grid-template-columns: repeat(4, 1fr); }
+.page-cards { grid-template-columns: repeat(3, 1fr); }
 
 .page-card {
   display: flex;
@@ -602,6 +602,7 @@ kbd {
 .page-card:nth-child(2) { background-color: var(--blue); transform: rotate(1deg); }
 .page-card:nth-child(3) { background-color: var(--yellow); transform: rotate(-1deg); }
 .page-card:nth-child(4) { background-color: var(--pink); transform: rotate(1.5deg); }
+.page-card:nth-child(5) { background-color: var(--blue); transform: rotate(-1deg); }
 
 .page-card:hover {
   transform: translateY(-6px) rotate(0);
